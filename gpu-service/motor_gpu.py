@@ -19,8 +19,13 @@ CONVOLUCION = {"media", "nitidez", "laplaciano", "gaussiano"}
 
 
 # ---------- Errores propios: app.py los convierte en respuestas HTTP claras ----------
-class GPUNoDisponible(RuntimeError): 
+class GPUNoDisponible(RuntimeError):
+    """No hay GPU NVIDIA visible."""
+
+
 class SinMemoriaGPU(RuntimeError):
+    """La imagen no cabe en la memoria de la GPU. app.py responde 507 sin_memoria_gpu."""
+
  
 # ---------- Imágenes: planos float32 (canales, alto, ancho) ----------
 def a_planos(img):

@@ -1,0 +1,23 @@
+# Secretos (NUNCA al repositorio)
+.env
+
+# Python
+__pycache__/
+*.pyc
+gpu-service/resultados/*.f32
+
+# Java / Spring
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Flutter
+app/build/
+app/.dart_tool/
+app/.flutter-plugins*
+app/android/local.properties
+
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store

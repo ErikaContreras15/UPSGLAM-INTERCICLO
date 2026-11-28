@@ -1,0 +1,25 @@
+== 1. Entradas pequeñas de resultado conocido (4 hilos/bloque) ==
+GPU: NVIDIA GeForce RTX 5080 Laptop GPU | contexto 2757.7 ms | compilación 3 kernels 651.3 ms
+  OK    laplaciano 5x5 (-60, 8, -1) en R, G y B | bloque (4, 1, 1) grid (7, 1, 1) x3 lanz. = 84 hilos (3 sobrantes/lanz.) kernel 1.903 ms
+  OK    Sobel escalón 0|255 (0, 1020, 1020, 0; borde replicado) fila 2 = [0.0, 1020.0, 1020.0, 0.0, 0.0] | bloque (4, 1, 1) grid (7, 1, 1) x3 lanz. = 84 hilos (3 sobrantes/lanz.) kernel 0.030 ms
+  OK    UPS intensidad 1, negro -> azul UPS; marco azul centro [18.0, 54.0, 114.0] borde [18.0, 54.0, 114.0]
+  OK    UPS intensidad 1, blanco -> amarillo UPS; marco azul centro [247.0, 191.0, 26.0] borde [18.0, 54.0, 114.0]
+  OK    UPS intensidad 0: el interior queda igual al original 
+== 2a. Seis filtros frente a la referencia NumPy, 37x23 (4 hilos/bloque) ==
+  OK    media      {'k': 3} error máx 3.05e-05 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.040 ms
+  OK    media      {'k': 9} error máx 6.10e-05 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.040 ms
+  OK    media      {'k': 21} error máx 9.16e-05 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.061 ms
+  OK    nitidez    {'k': 3} error máx 1.22e-04 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.029 ms
+  OK    laplaciano {'k': 3} error máx 6.10e-05 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.028 ms
+  OK    gaussiano  {'k': 5} error máx 3.05e-05 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.028 ms
+  OK    sobel      {'k': 3} error máx 1.22e-04 | bloque (4, 1, 1) grid (213, 1, 1) x3 lanz. = 2556 hilos (1 sobrantes/lanz.) kernel 0.026 ms
+  OK    ups        {'intensidad': 0.6} error máx 1.53e-05 | bloque (4, 1, 1) grid (213, 1, 1) x1 lanz. = 852 hilos (1 sobrantes/lanz.) kernel 0.018 ms
+== 2b. Seis filtros frente a la referencia NumPy, 1003x997 (256 hilos/bloque) ==
+  OK    media      {'k': 9} error máx 9.16e-05 | bloque (256, 1, 1) grid (3907, 1, 1) x3 lanz. = 3000576 hilos (201 sobrantes/lanz.) kernel 0.350 ms
+  OK    nitidez    {'k': 3} error máx 1.83e-04 | bloque (256, 1, 1) grid (3907, 1, 1) x3 lanz. = 3000576 hilos (201 sobrantes/lanz.) kernel 0.064 ms
+  OK    laplaciano {'k': 3} error máx 1.22e-04 | bloque (256, 1, 1) grid (3907, 1, 1) x3 lanz. = 3000576 hilos (201 sobrantes/lanz.) kernel 0.065 ms
+  OK    gaussiano  {'k': 5} error máx 6.10e-05 | bloque (256, 1, 1) grid (3907, 1, 1) x3 lanz. = 3000576 hilos (201 sobrantes/lanz.) kernel 0.109 ms
+  OK    sobel      {'k': 3} error máx 1.83e-04 | bloque (256, 1, 1) grid (3907, 1, 1) x3 lanz. = 3000576 hilos (201 sobrantes/lanz.) kernel 0.188 ms
+  OK    ups        {'intensidad': 0.6} error máx 5.42e-03 | bloque (256, 1, 1) grid (3907, 1, 1) x1 lanz. = 1000192 hilos (201 sobrantes/lanz.) kernel 0.168 ms | logo {'marco': 12, 'pad': 8, 'lx0': 672, 'ly0': 863, 'lw': 281, 'lh': 84}
+
+Resumen: TODO OK

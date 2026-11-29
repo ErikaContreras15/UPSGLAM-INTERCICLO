@@ -1,0 +1,26 @@
+name: upsglam
+description: UPSGlam — plataforma social de imágenes con procesamiento paralelo en GPU (PyCUDA).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+# Versiones exactas usadas: ver pubspec.lock (se sube al repositorio)
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.16.0      # Auth (registro, inicio y cierre de sesión) y tiempo real
+  http: ^1.2.2                   # llamadas REST al backend WebFlux
+  image_picker: ^1.1.2           # elegir foto de la galería o tomarla con la cámara
+  shared_preferences: ^2.3.2     # guardar la URL de la API en el teléfono
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo_ups.png

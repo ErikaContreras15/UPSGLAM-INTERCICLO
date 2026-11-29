@@ -1,0 +1,51 @@
+# UPSGlam — servicios propios en Docker Compose: backend WebFlux + servicio GPU (PyCUDA).
+# Supabase (Auth, PostgreSQL, Storage) es un servicio EXTERNO: sus datos van en el archivo .env.
+#
+#   docker compose up --build -d        construir y levantar
+#   docker compose ps                   estado (gpu-service debe quedar "healthy")
+#   docker compose logs -f backend      registros del backend
+#   docker compose down                 detener
+name: upsglam
+
+services:
+  gpu-service:
+    build: ./gpu-service
+    image: upsglam-gpu:1.0
+    environment:
+      HILOS_BLOQUE: ${HILOS_BLOQUE:-256}
+      COLA_MAX: ${COLA_MAX:-4}
+    # Acceso a la GPU del anfitrión (equivale a 'docker run --gpus all').
+    # Requiere el NVIDIA Container Toolkit instalado en el anfitrión.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Publicado solo para la página de prueba; el backend lo usa por la red interna.
+    ports:
+      - "5000:5000"
+    networks:
+      - upsglam-red
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: upsglam-backend:1.0
+    env_file: .env
+    environment:
+      # Nombre del servicio en Compose, NO localhost (localhost sería el propio contenedor)
+      GPU_URL: http://gpu-service:5000
+    ports:
+      - "8080:8080"
+    depends_on:
+      gpu-service:
+        condition: service_healthy     # espera a que la GPU esté lista (healthcheck del Dockerfile)
+    networks:
+      - upsglam-red
+    restart: unless-stopped
+
+networks:
+  upsglam-red:
+    driver: bridge

@@ -1,0 +1,55 @@
+# UPSGlam · configuración del backend. TODOS los secretos llegan por variables de entorno
+# (archivo .env en la raíz, leído por Docker Compose). Nada de credenciales en el código.
+server:
+  port: 8080
+
+spring:
+  application:
+    name: upsglam-backend
+
+  # JSON con nombres en snake_case (igual que el servicio GPU y la base de datos)
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+  # Tamaño máximo de un cuerpo en memoria (descarga del PNG procesado desde el servicio GPU)
+  codec:
+    max-in-memory-size: 120MB
+
+  # Subida de la foto desde la app: hasta 20 MB (mismo límite que el servicio GPU)
+  webflux:
+    multipart:
+      max-in-memory-size: 1MB
+      max-disk-usage-per-part: 20MB
+
+  # PostgreSQL de Supabase con R2DBC (reactivo). Se usa el "Session pooler" de Supabase.
+  r2dbc:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    pool:
+      initial-size: 2
+      max-size: 10
+
+  # Validación del JWT que entrega Supabase Auth a la app:
+  # firma con las claves públicas del proyecto (JWKS) y audiencia 'authenticated'.
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${SUPABASE_URL}/auth/v1/.well-known/jwks.json
+          jws-algorithms: ES256,RS256
+          audiences: authenticated
+
+upsglam:
+  supabase-url: ${SUPABASE_URL}
+  supabase-secret-key: ${SUPABASE_SECRET_KEY}
+  # Nombre del servicio en Docker Compose (NO localhost). Fuera de Docker: GPU_URL=http://localhost:5000
+  gpu-url: ${GPU_URL:http://gpu-service:5000}
+  gpu-timeout-segundos: 120
+  url-firmada-segundos: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

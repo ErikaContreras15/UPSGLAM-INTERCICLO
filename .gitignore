@@ -21,3 +21,5 @@ app/android/local.properties
 .vscode/
 *.iml
 .DS_Store
+.env.*
+!.env.example

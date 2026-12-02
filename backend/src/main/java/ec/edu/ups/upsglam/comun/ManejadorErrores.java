@@ -9,6 +9,7 @@ import org.springframework.core.io.buffer.DataBufferLimitException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ServerWebInputException;
 
 /** Convierte las excepciones en respuestas JSON claras: {estado, error, mensaje}. */
 @RestControllerAdvice
@@ -32,6 +33,12 @@ public class ManejadorErrores {
     @ExceptionHandler(DataBufferLimitException.class)
     public ResponseEntity<Map<String, Object>> muyGrande(DataBufferLimitException e) {
         return respuesta(413, "archivo_muy_grande", "El archivo supera el límite de 20 MB.");
+    }
+
+    /** Id que no es UUID, fecha mal escrita, JSON roto o cuerpo faltante: es culpa de la entrada (400). */
+    @ExceptionHandler(ServerWebInputException.class)
+    public ResponseEntity<Map<String, Object>> entradaInvalida(ServerWebInputException e) {
+        return respuesta(400, "entrada_invalida", "Petición inválida: " + e.getReason());
     }
 
     @ExceptionHandler(Exception.class)

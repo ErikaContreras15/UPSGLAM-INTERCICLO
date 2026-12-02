@@ -1,0 +1,33 @@
+== Publicaciones ==
+PASÓ  Feed sin token                                             esperado 401, obtenido 401
+PASÓ  B intenta publicar la imagen de A                          esperado 403, obtenido 403
+PASÓ  A publica sin solicitud_id                                 esperado 400, obtenido 400
+PASÓ  A publica con descripción de 501 caracteres               esperado 400, obtenido 400
+PASÓ  A publica su imagen                                        esperado 201, obtenido 201
+PASÓ  A publica la misma imagen otra vez                         esperado 409, obtenido 409
+PASÓ  B ve el feed                                               esperado 200, obtenido 200
+       en el feed: prueba | Media | es_mia = False | url firmada = True
+PASÓ  Perfil de A (feed filtrado por usuario)                    esperado 200, obtenido 200
+PASÓ  Id de publicación que no es UUID                          esperado 400, obtenido 400
+PASÓ  Publicación que no existe                                 esperado 404, obtenido 404
+== Likes ==
+PASÓ  B da like                                                  esperado 200, obtenido 200
+PASÓ  B da like otra vez (no se duplica)                         esperado 200, obtenido 200
+       total_likes = 1 (debe ser 1)
+PASÓ  B quita su like                                            esperado 200, obtenido 200
+       total_likes = 0 (debe ser 0)
+PASÓ  B vuelve a dar like                                        esperado 200, obtenido 200
+== Comentarios ==
+PASÓ  B comenta vacío                                           esperado 400, obtenido 400
+PASÓ  B comenta                                                  esperado 201, obtenido 201
+PASÓ  A responde                                                 esperado 201, obtenido 201
+PASÓ  Lista de comentarios                                       esperado 200, obtenido 200
+       comentarios = 2
+PASÓ  B intenta borrar el comentario de A                        esperado 403, obtenido 403
+PASÓ  A (dueño de la publicación) borra el de B                esperado 204, obtenido 204
+== Permisos sobre la publicación ==
+PASÓ  B intenta editar la publicación de A                      esperado 403, obtenido 403
+PASÓ  B intenta borrar la publicación de A                      esperado 403, obtenido 403
+PASÓ  A edita su descripción                                    esperado 200, obtenido 200
+       editado_en = 2026-12-01T23:59:00.73909Z
+RESUMEN: 23 pasaron, 0 fallaron · publicación de prueba 0e5fca67-aac0-4c73-a7bd-e51d195405cd (queda en el feed)

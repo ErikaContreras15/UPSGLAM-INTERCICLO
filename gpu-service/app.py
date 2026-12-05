@@ -5,8 +5,17 @@ Docker Compose (http://gpu-service:5000); la página '/' queda solo para pruebas
 
 Arquitectura:  backend -> Flask (HTTP) -> cola FIFO -> hilo GPU (MotorGPU) -> resultado
 Arranque (sin depurador ni recarga automática):
-  gunicorn --workers 1 --threads 8 --timeout 300 --bind 0.0.0.0:5000 app:app
+  gunicorn --workers 1 --threads 8 --timeout 300 --keep-alive 65 --bind 0.0.0.0:5000 app:app
 
+POLÍTICA DE CONCURRENCIA (lo que pide la rúbrica: "cola o rechazo controlado"):
+  * gunicorn tiene 1 proceso con 8 hilos HTTP: puede RECIBIR hasta 8 peticiones a la vez
+    (leer el archivo, validarlo y decodificarlo ocurre en paralelo en la CPU).
+  * La GPU la usa UN SOLO hilo ("hilo-gpu"), dueño del contexto CUDA. Las imágenes ya
+    validadas se ponen en una COLA FIFO y ese hilo las procesa una por una, en orden de llegada.
+  * La cola admite COLA_MAX (4) trabajos esperando. Si está llena, se RECHAZA con 503
+    "cola_llena" y la cabecera Retry-After: no se acepta trabajo que no se puede atender.
+  * Atender varias solicitudes a la vez NO significa ejecutar kernels simultáneos:
+    el paralelismo está DENTRO de cada kernel (millones de hilos CUDA por imagen).
 """
 import os
 import queue

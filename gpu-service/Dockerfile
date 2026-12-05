@@ -1,11 +1,12 @@
-# UPSGlam — Servicio de procesamiento GPU (Flask + PyCUDA)
+# UPSGlam — servicio de procesamiento GPU (Flask + PyCUDA)
 #
 # Imagen base: CUDA 13.2 'devel' (trae nvcc: PyCUDA lo usa para instalarse y para compilar
 # los kernels al arrancar). Debe ser <= la versión de CUDA que soporta el driver del anfitrión
 # (nvidia-smi: driver 595.99.02 -> CUDA 13.2).
+# El DRIVER no va en la imagen: lo pone el anfitrión y lo expone el NVIDIA Container Toolkit
+# (en Docker Compose, con deploy.resources.reservations.devices).
+#
 # Construir solo este servicio:  docker build -t upsglam-gpu ./gpu-service
-
-
 FROM nvidia/cuda:13.2.0-devel-ubuntu24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -39,4 +40,6 @@ HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=3 \
 
 # Servidor de producción: sin depurador ni recarga automática.
 # 1 worker = 1 proceso = 1 contexto CUDA; 8 hilos HTTP que esperan en la cola del hilo GPU.
-CMD ["gunicorn", "--workers", "1", "--threads", "8", "--timeout", "300", "--bind", "0.0.0.0:5000", "app:app"]
+# --keep-alive 65: las conexiones ociosas duran más que en el backend (20 s); así el backend nunca
+# reutiliza una conexión que gunicorn ya cerró (por defecto gunicorn las cierra a los 2 s).
+CMD ["gunicorn", "--workers", "1", "--threads", "8", "--timeout", "300", "--keep-alive", "65", "--bind", "0.0.0.0:5000", "app:app"]

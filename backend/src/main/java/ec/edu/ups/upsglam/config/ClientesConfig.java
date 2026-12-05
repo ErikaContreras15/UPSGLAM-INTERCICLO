@@ -21,7 +21,17 @@ public class ClientesConfig {
     /** Cliente del servicio GPU: http://gpu-service:5000 dentro de la red de Docker Compose. */
     @Bean
     public WebClient webClientGpu(WebClient.Builder builder, UpsglamProps props) {
-        HttpClient http = HttpClient.create()
+        // Conexiones reutilizables (keep-alive) hacia gunicorn. Si el backend reutiliza una conexión
+        // que gunicorn ya cerró por estar ociosa, la solicitud falla ("connection observed an error").
+        // Se observó en la prueba de carga: 1 de 126 solicitudes. Regla: el backend descarta sus
+        // conexiones ociosas ANTES que el servidor (20 s aquí < 65 s de --keep-alive en gunicorn).
+        ConnectionProvider pool = ConnectionProvider.builder("servicio-gpu")
+                .maxConnections(50)
+                .maxIdleTime(Duration.ofSeconds(20))
+                .maxLifeTime(Duration.ofMinutes(5))
+                .evictInBackground(Duration.ofSeconds(10))
+                .build();
+        HttpClient http = HttpClient.create(pool)
                 .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 5_000)
                 .responseTimeout(Duration.ofSeconds(props.gpuTimeoutSegundos()));
         return builder.clone()

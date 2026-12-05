@@ -1,17 +1,12 @@
-
+// Efecto institucional UPS
+// Combina una TRANSFORMACIÓN DE COLOR y una COMPOSICIÓN.
 // Un hilo por píxel; cada hilo procesa los 3 canales del píxel (entrada en planos R, G, B).
-// Se aplican tres pasos, en este orden:
-//   1) Duotono UPS: la luminancia del píxel se lleva a un degradado azul
-//      -> amarilloy se mezcla con el color original según 'intensidad' (0..1).
-//   2) Marco: los píxeles a menos de 'marco' del borde se pintan de azul UPS.
-//   3) Logo: placa blanca semitransparente y logo UPS (RGBA, ya en la GPU) en la esquina
-//      inferior derecha. El logo se escala con muestreo bilineal y se mezcla con su canal
-//      alfa (premultiplicado, para que los bordes transparentes no se vean oscuros).
 
-#define AZUL_R 18.0f      // azul 
+
+#define AZUL_R 18.0f      
 #define AZUL_G 54.0f
 #define AZUL_B 114.0f
-#define AMAR_R 247.0f     // amarillo 
+#define AMAR_R 247.0f     
 #define AMAR_G 191.0f
 #define AMAR_B 26.0f
 

@@ -1,6 +1,6 @@
 
-// Lo usan media, nitidez, laplaciano y gaussiano. Se lanza una vez por plano de color.
-// Cada hilo calcula UN píxel de salida leyendo la imagen desde memoria global.
+// Lo usan media, nitidez y laplaciano. Se lanza una vez
+// por plano de color. Cada hilo calcula UN píxel de salida leyendo la imagen desde memoria global.
 
 __global__ void convolucionGPU(const float* in, float* out, int ancho, int alto,
                                const float* m, int k) {
@@ -22,5 +22,5 @@ __global__ void convolucionGPU(const float* in, float* out, int ancho, int alto,
             suma += in[y * ancho + x] * m[(i + r) * k + (j + r)];
         }
     }
-    out[id] = suma;                                  
+    out[id] = suma;
 }

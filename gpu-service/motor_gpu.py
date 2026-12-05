@@ -1,5 +1,4 @@
-""" Los 6 filtros de UPSGlam en la GPU con PyCUDA-Procesamiento paralelo
-
+"""Filtros de UPSGlam en la GPU con PyCUDA.
 """
 import os
 import time
@@ -14,20 +13,25 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DIR_KERNELS = os.path.join(AQUI, "kernels")
 RUTA_LOGO = os.environ.get("LOGO_UPS", os.path.join(AQUI, "assets", "logo_ups.png"))
 
-# Filtros que usan el kernel de convolución
-CONVOLUCION = {"media", "nitidez", "laplaciano", "gaussiano"}
+
+CONVOLUCION = {"media", "nitidez", "laplaciano"}
 
 
 # ---------- Errores propios: app.py los convierte en respuestas HTTP claras ----------
 class GPUNoDisponible(RuntimeError):
-    """No hay GPU NVIDIA visible."""
+    """No hay GPU NVIDIA visible (driver, --gpus all / deploy.devices, NVIDIA Container Toolkit).
+    app.py responde 503 gpu_no_disponible. Guía: "la falta de GPU deberá generar un diagnóstico
+    claro; no sustituir silenciosamente PyCUDA por CPU"."""
 
 
 class SinMemoriaGPU(RuntimeError):
     """La imagen no cabe en la memoria de la GPU. app.py responde 507 sin_memoria_gpu."""
 
- 
+
 # ---------- Imágenes: planos float32 (canales, alto, ancho) ----------
+# Pillow entrega la foto como (alto, ancho, 3): los colores de cada píxel juntos.
+# La GPU la necesita en PLANOS (3, alto, ancho): todo el rojo, luego todo el verde, luego el azul.
+# Así cada plano es un bloque continuo de N floats y el kernel lo recorre con 'id'.
 def a_planos(img):
     """Imagen Pillow -> float32 contiguo (3, alto, ancho). Todo se procesa en RGB.
     Pillow solo LEE y convierte (lo permite la guía); el filtro lo hace la GPU."""
@@ -37,7 +41,7 @@ def a_planos(img):
 
 def a_visual(planos):
     """Redondeo + recorte a [0, 255] (igual que las prácticas) -> imagen Pillow RGB.
-    Solo para mostrar: los negativos del laplaciano o los >255 de nitidez/Sobel se recortan aquí."""
+    Solo para mostrar: los negativos del laplaciano o los >255 de nitidez se recortan aquí."""
     vis = np.clip(np.rint(planos), 0, 255).astype(np.uint8)
     return Image.fromarray(vis.transpose(1, 2, 0), mode="RGB")
 
@@ -55,6 +59,8 @@ def _leer_kernel(nombre):
 
 class MotorGPU:
     def __init__(self, hilos=256):
+        # 1) Contexto CUDA (una sola vez). Sin GPU: error claro, NUNCA se usa la CPU.
+        #    Crearlo cuesta ~0,2–2,7 s: por eso se crea al arrancar y no por solicitud.
         t0 = time.perf_counter()
         try:
             import pycuda.driver as drv
@@ -68,7 +74,8 @@ class MotorGPU:
         self.t_init = (time.perf_counter() - t0) * 1000.0
         self.d_logo = None
         try:
-            # Límite del dispositivo: hilos por bloque permitidos (1024 en GPUs actuales)
+            # Límite del dispositivo: hilos por bloque permitidos (1024 en GPUs actuales).
+            # 256 es múltiplo de 32 (tamaño de un warp), el mismo valor de las prácticas.
             dev = self.ctx.get_device()
             max_hilos = dev.get_attribute(drv.device_attribute.MAX_THREADS_PER_BLOCK)
             if not 1 <= hilos <= max_hilos:
@@ -77,18 +84,24 @@ class MotorGPU:
             self.gpu = dev.name()
             self.memoria_total_mb = drv.mem_get_info()[1] / 2**20
 
-            # 2) Compilación de los 3 kernels con nvcc (una sola vez, ~0,2 s cada uno)
+            # 2) Compilación de los 4 archivos .cu con nvcc (una sola vez, ~0,2 s cada uno).
+            #    SourceModule = compilación en tiempo de ejecución; cache_dir=False para que
+            #    compile de verdad y el tiempo medido sea real.
             from pycuda.compiler import SourceModule
+
+            def modulo(archivo):
+                return SourceModule(_leer_kernel(archivo), options=["-O2"], cache_dir=False)
+
             t0 = time.perf_counter()
-            self.k_conv = SourceModule(_leer_kernel("convolucion.cu"), options=["-O2"],
-                                       cache_dir=False).get_function("convolucionGPU")
-            self.k_sobel = SourceModule(_leer_kernel("sobel.cu"), options=["-O2"],
-                                        cache_dir=False).get_function("sobelGPU")
-            self.k_ups = SourceModule(_leer_kernel("efecto_ups.cu"), options=["-O2"],
-                                      cache_dir=False).get_function("efectoUPS")
+            self.k_conv = modulo("convolucion.cu").get_function("convolucionGPU")
+            self.k_remolino = modulo("remolino.cu").get_function("remolinoGPU")
+            self.k_cartoon = modulo("cartoon.cu").get_function("cartoonGPU")
+            self.k_ups = modulo("efecto_ups.cu").get_function("efectoUPS")
             self.t_comp = (time.perf_counter() - t0) * 1000.0
 
-            # 3) Logo UPS en la GPU (Pillow solo lo LEE; el escalado y la mezcla son del kernel)
+            # 3) Logo UPS en la GPU (Pillow solo lo LEE; el escalado y la mezcla son del kernel).
+            #    Guía: "las bibliotecas podrán utilizarse para cargar el recurso gráfico".
+            #    Se sube UNA vez (RGBA en planos, ~3,9 MB) y se reutiliza en todas las solicitudes.
             with Image.open(RUTA_LOGO) as logo:
                 rgba = np.asarray(logo.convert("RGBA"), dtype=np.float32)   # (h, w, 4)
             self.logo_h, self.logo_w = rgba.shape[:2]
@@ -116,12 +129,13 @@ class MotorGPU:
         h_out = np.empty_like(h_in)
         mascara = filtros.mascara(filtro, params["k"]) if filtro in CONVOLUCION else None
         geo = filtros.geometria_ups(ancho, alto, self.logo_w, self.logo_h) if filtro == "ups" else None
-        if filtro == "ups" and canales != 3:
-            raise ValueError("El efecto UPS necesita una imagen RGB (3 canales)")
-        lanzamientos = 1 if filtro == "ups" else canales
+        if filtro not in CONVOLUCION and canales != 3:
+            raise ValueError(f"El filtro '{filtro}' necesita una imagen RGB (3 canales)")
+        lanzamientos = canales if filtro in CONVOLUCION else 1
         t1 = time.perf_counter()
 
-        # 2. Reserva en la GPU (d_ = memoria del device). Tamaño distinto en cada foto,Memoria por solicitud ≈ 2 x 4 B x 3 x N
+        # 2. Reserva en la GPU (d_ = memoria del device). Tamaño distinto en cada foto,
+        #    por eso se reserva y libera por solicitud. Memoria por solicitud ≈ 2 x 4 B x 3 x N.
         reservas = []
         try:
             tamanos = [h_in.nbytes, h_out.nbytes] + ([mascara.nbytes] if mascara is not None else [])
@@ -135,7 +149,8 @@ class MotorGPU:
         d_m = reservas[2] if mascara is not None else None
         t2 = time.perf_counter()
 
-        # 3-5. Copias y kernels, medidos con eventos CUDA (el lanzamiento es ASÍNCRONO)
+        # 3-5. Copias y kernels, medidos con eventos CUDA (el lanzamiento es ASÍNCRONO:
+        #      por eso se mide con eventos en la GPU y no con un reloj de la CPU)
         try:
             e0, e1, e2, e3 = drv.Event(), drv.Event(), drv.Event(), drv.Event()
             e0.record()
@@ -143,20 +158,23 @@ class MotorGPU:
             if d_m is not None:
                 drv.memcpy_htod(d_m, mascara)                 # máscara CPU -> GPU
             e1.record()
-            # BLOQUE y GRID: hilos solo en X (1D)
+            # BLOQUE y GRID: hilos solo en X (1D), igual que en las prácticas
             bloque, grid = (self.hilos, 1, 1), (bloques, 1)
             bytes_plano = N * 4                               # float32 = 4 bytes
-            if filtro in CONVOLUCION:                         # kernel uno por plano
+            ptr = lambda d, c: np.uintp(int(d) + c * bytes_plano)   # noqa: E731  inicio del plano c
+            if filtro in CONVOLUCION:                         # kernel de la P02, uno por plano
                 for c in range(canales):
-                    off = c * bytes_plano                     # salto al inicio del plano c
-                    self.k_conv(np.uintp(int(d_in) + off), np.uintp(int(d_out) + off),
-                                np.int32(ancho), np.int32(alto), d_m, np.int32(params["k"]),
-                                block=bloque, grid=grid)
-            elif filtro == "sobel":                           # kernel propio, uno por plano
-                for c in range(canales):
-                    off = c * bytes_plano
-                    self.k_sobel(np.uintp(int(d_in) + off), np.uintp(int(d_out) + off),
-                                 np.int32(ancho), np.int32(alto), block=bloque, grid=grid)
+                    self.k_conv(ptr(d_in, c), ptr(d_out, c), np.int32(ancho), np.int32(alto),
+                                d_m, np.int32(params["k"]), block=bloque, grid=grid)
+            elif filtro == "remolino":                        # un lanzamiento, 3 canales
+                angulo, radio = filtros.remolino_geometria(ancho, alto, params["intensidad"])
+                self.k_remolino(d_in, d_out, np.int32(ancho), np.int32(alto),
+                                np.float64(angulo), np.float64(radio), block=bloque, grid=grid)
+            elif filtro == "cartoon":                         # un lanzamiento, 3 canales
+                self.k_cartoon(d_in, d_out, np.int32(ancho), np.int32(alto),
+                               np.int32(filtros.NIVELES_CARTOON),
+                               np.float32(filtros.umbral_cartoon(params["intensidad"])),
+                               block=bloque, grid=grid)
             else:                                             # efecto UPS: un lanzamiento, 3 canales
                 self.k_ups(d_in, d_out, np.int32(ancho), np.int32(alto),
                            self.d_logo, np.int32(self.logo_w), np.int32(self.logo_h),
@@ -181,7 +199,9 @@ class MotorGPU:
         t.update({"preparacion": (t1 - t0) * 1000.0, "reserva": (t2 - t1) * 1000.0,
                   "liberacion": (t4 - t3) * 1000.0, "procesamiento": (t4 - t0) * 1000.0})
 
-        # MÉTRICAS por procesamiento (backend guarda en base de datos)
+        # MÉTRICAS que pide la guía por procesamiento (el backend las guarda en la base de datos):
+        # dimensiones de bloque y grid, hilos lanzados con TODAS las dimensiones y tiempo GPU con unidades.
+        # El 'estado' lo agrega app.py (completado / rechazado / error).
         metricas = {
             "bloque": [self.hilos, 1, 1],
             "grid": [bloques, 1, 1],
@@ -202,9 +222,9 @@ class MotorGPU:
         """Una ejecución pequeña por kernel al arrancar, para que la primera solicitud real
         no pague el arranque en frío (la GPU sale del reposo, primeras reservas)."""
         z = np.zeros((3, 64, 64), dtype=np.float32)
-        self.procesar(z, "media", {"k": 3})
-        self.procesar(z, "sobel", {"k": 3})
-        self.procesar(z, "ups", {"intensidad": 0.6})
+        for f, p in [("media", {"k": 3}), ("remolino", {"intensidad": 0.5}),
+                     ("cartoon", {"intensidad": 0.5}), ("ups", {"intensidad": 0.6})]:
+            self.procesar(z, f, p)
 
     def cerrar(self):
         """Libera el logo y el contexto CUDA (al apagar o si falló la creación del motor)."""

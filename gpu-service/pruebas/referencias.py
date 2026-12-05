@@ -1,9 +1,4 @@
-"""VALIDAR la GPU / Validación funcional, fila "Filtros y efecto UPS
-
-
-Comprobación independiente: el kernel recorre píxel por píxel (un hilo por
-píxel); aquí se calcula toda la imagen de una vez con desplazamientos de arreglos (NumPy) y en
-float64. Si dos formas distintas de calcular dan lo mismo, el kernel está bien.
+"""Versiones NumPy (CPU) de los 6 filtros, SOLO para VALIDAR la GPU.
 """
 import os
 import sys
@@ -14,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import filtros  # noqa: E402  (mismas máscaras, geometría del logo y opacidad que usa la GPU)
 
 
-# ---------- Convolución: media, nitidez, laplaciano, gaussiano ----------
+# ---------- Convolución: media, nitidez, laplaciano----------
 def convolucion(plano, mascara, k):
     """Misma regla que convolucionGPU (kernel de la P02):
     - bordes: EXTENSIÓN CON CEROS (np.pad rellena con 0 los r = k//2 píxeles de alrededor)
@@ -32,22 +27,49 @@ def convolucion(plano, mascara, k):
     return out.astype(np.float32)
 
 
-# ---------- Sobel (filtro nuevo) ----------
-def sobel(plano):
-    """Misma regla que sobelGPU:
-    - bordes: REPLICACIÓN (mode="edge" copia el píxel más cercano). Es distinto de la
-      convolución a propósito: con ceros, el borde de la foto saldría como un contorno falso.
-    - Gx = [-1 0 1; -2 0 2; -1 0 1], Gy = [-1 -2 -1; 0 0 0; 1 2 1]
-    - salida = sqrt(Gx² + Gy²)  -> NO lineal (no es una sola convolución)."""
-    p = np.pad(plano.astype(np.float64), 1, mode="edge")
-    alto, ancho = plano.shape
+# ---------- Remolino ----------
+def remolino(planos, intensidad):
+    """Misma regla que remolinoGPU: mapeo inverso con rotación alrededor del centro,
+    ángulo = angulo_max·(1 − d/radio)² dentro del radio, recorte al borde y muestreo BILINEAL."""
+    _, alto, ancho = planos.shape
+    angulo_max, radio = filtros.remolino_geometria(ancho, alto, intensidad)
+    yy, xx = np.mgrid[0:alto, 0:ancho].astype(np.float64)
+    cx, cy = (ancho - 1) * 0.5, (alto - 1) * 0.5
+    dx, dy = xx - cx, yy - cy
+    d = np.sqrt(dx * dx + dy * dy)
+    a = np.where(d < radio, angulo_max * (1 - d / radio) ** 2, 0.0)
+    sx = np.clip(cx + np.cos(a) * dx - np.sin(a) * dy, 0, ancho - 1)
+    sy = np.clip(cy + np.sin(a) * dx + np.cos(a) * dy, 0, alto - 1)
+    x0, y0 = sx.astype(int), sy.astype(int)
+    x1, y1 = np.minimum(x0 + 1, ancho - 1), np.minimum(y0 + 1, alto - 1)
+    fx, fy = sx - x0, sy - y0
+    P = planos.astype(np.float64)
+    out = ((1 - fx) * (1 - fy) * P[:, y0, x0] + fx * (1 - fy) * P[:, y0, x1]
+           + (1 - fx) * fy * P[:, y1, x0] + fx * fy * P[:, y1, x1])
+    return out.astype(np.float32)
+
+
+# ---------- Cartoon ----------
+def cartoon(planos, intensidad):
+    """Misma regla que cartoonGPU (los 3 canales juntos, borde replicado):
+    1) Sobel sobre la luminancia, 2) colores cuantizados a NIVELES_CARTOON por canal,
+    3) oscurecer con t = clamp((borde − umbral)/50, 0, 1): salida = c'·(1 − 0.85·t)."""
+    P = planos.astype(np.float64)
+    lum = 0.299 * P[0] + 0.587 * P[1] + 0.114 * P[2]
+    p = np.pad(lum, 1, mode="edge")
+    alto, ancho = lum.shape
     v = lambda i, j: p[i:i + alto, j:j + ancho]           # noqa: E731  vecino (i-1, j-1)
-    gx = (v(0, 2) + 2 * v(1, 2) + v(2, 2)) - (v(0, 0) + 2 * v(1, 0) + v(2, 0))   # derecha - izquierda
-    gy = (v(2, 0) + 2 * v(2, 1) + v(2, 2)) - (v(0, 0) + 2 * v(0, 1) + v(0, 2))   # abajo - arriba
-    return np.sqrt(gx * gx + gy * gy).astype(np.float32)
+    gx = (v(0, 2) + 2 * v(1, 2) + v(2, 2)) - (v(0, 0) + 2 * v(1, 0) + v(2, 0))
+    gy = (v(2, 0) + 2 * v(2, 1) + v(2, 2)) - (v(0, 0) + 2 * v(0, 1) + v(0, 2))
+    borde = np.sqrt(gx * gx + gy * gy)
+    t = np.clip((borde - filtros.umbral_cartoon(intensidad)) / 50.0, 0, 1)
+    paso = 255.0 / (filtros.NIVELES_CARTOON - 1)
+    plano_cuant = np.floor(planos.astype(np.float64) / paso + 0.5) * paso
+    return (plano_cuant * (1 - 0.85 * t)).astype(np.float32)
 
 
 # ---------- Efecto UPS (filtro institucional) ----------
+# Colores tomados del logotipo oficial (deben coincidir con los #define de efecto_ups.cu)
 AZUL = np.array([18.0, 54.0, 114.0])        # #123672
 AMARILLO = np.array([247.0, 191.0, 26.0])   # #F7BF1A
 
@@ -58,7 +80,7 @@ def efecto_ups(planos, logo_rgba, intensidad, opacidad=filtros.OPACIDAD_LOGO):
     Pasos en el mismo orden que el kernel: 1) duotono, 2) marco, 3a) placa, 3b) logo."""
     _, alto, ancho = planos.shape
     lh_, lw_ = logo_rgba.shape[:2]
-    g = filtros.geometria_ups(ancho, alto, lw_, lh_)       
+    g = filtros.geometria_ups(ancho, alto, lw_, lh_)       # MISMA región que recibe el kernel
     img = planos.astype(np.float64).transpose(1, 2, 0)     # (alto, ancho, 3)
 
     # 1) Duotono: luminancia (pesos estándar ITU-R BT.601) -> degradado azul (oscuro) a amarillo (claro),
@@ -105,11 +127,15 @@ def efecto_ups(planos, logo_rgba, intensidad, opacidad=filtros.OPACIDAD_LOGO):
 
 # ---------- Punto de entrada que usa probar_filtros.py ----------
 def aplicar(planos, filtro, params, logo_rgba=None):
-    """Aplica la referencia del filtro pedido. Igual que la GPU:
-    convolución y Sobel plano por plano; el efecto UPS con los 3 canales juntos."""
-    if filtro == "sobel":
-        return np.stack([sobel(p) for p in planos])
+    """Aplica la referencia del filtro pedido (mismo reparto que la GPU:
+    convolución plano por plano; remolino, cartoon y UPS con los 3 canales juntos)."""
+    if filtro in ("media", "nitidez", "laplaciano"):
+        k = params["k"]
+        return np.stack([convolucion(p, filtros.mascara(filtro, k), k) for p in planos])
+    if filtro == "remolino":
+        return remolino(planos, params["intensidad"])
+    if filtro == "cartoon":
+        return cartoon(planos, params["intensidad"])
     if filtro == "ups":
         return efecto_ups(planos, logo_rgba, params["intensidad"])
-    k = params["k"]
-    return np.stack([convolucion(p, filtros.mascara(filtro, k), k) for p in planos])
+    raise ValueError(f"Filtro sin referencia: {filtro}")

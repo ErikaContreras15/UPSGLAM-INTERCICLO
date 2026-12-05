@@ -1,0 +1,6 @@
+
+== UPSGlam · prueba "recuperacion" · 2026-12-05T03:26:12.075Z ==
+Escenario: 800x600 JPEG · filtro ups · intensidad 0.6
+Resultado validado de referencia: solicitud 3510a8bf-139d-4940-9260-5e375636395f
+recuperacion  intentos 16 · ok 16 · rechazos 0 · errores 0 · incompletas 0 · flujo mediana 5522.5 ms p95 8619.8 ms · kernel mediana 0.2 ms · igual al validado 100 %
+(Tabla completa con mediana, p95 y proc/s: la imprime analizar_carga.py)

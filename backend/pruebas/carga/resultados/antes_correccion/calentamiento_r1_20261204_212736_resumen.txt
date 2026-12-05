@@ -1,0 +1,6 @@
+
+== UPSGlam · prueba "calentamiento" · 2026-12-05T02:28:27.920Z ==
+Escenario: 800x600 JPEG · filtro ups · intensidad 0.6
+Resultado validado de referencia: solicitud 0b94796f-aad4-446c-ba82-d02838a22e7c
+calentamiento intentos 3 · ok 3 · rechazos 0 · errores 0 · incompletas 0 · flujo mediana 6427.0 ms p95 18750.7 ms · kernel mediana 0.1 ms · igual al validado 100 %
+(Tabla completa con mediana, p95 y proc/s: la imprime analizar_carga.py)

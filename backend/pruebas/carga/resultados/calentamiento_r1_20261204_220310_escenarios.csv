@@ -1,0 +1,2 @@
+escenario,intentos,solicitudes,completados,rechazados,fallidos,incompletas,error_pct,flujo_mediana_ms,flujo_p95_ms,flujo_max_ms,proc_por_s,ventana_s,http_procesar_mediana_ms,http_procesar_p95_ms,http_descarga_mediana_ms,http_descarga_p95_ms,igual_validado_pct,kernel_mediana_ms,cola_p95_ms,backend_mediana_ms,codigos_error
+calentamiento,3,3,3,0,0,0,0.0,7334,9800.9,10075,0.12277521543015119,24.43489909172058,3849.318591,4848.7928055,3484.683926,4918.993439299999,100.0,0.1586,0.18131,3841.796125,{}

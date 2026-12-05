@@ -1,0 +1,8 @@
+Análisis de estres_r1_20261204_222148.json
+Estadísticas de tiempo: SOLO flujos completos correctos (procesar + descargar). rech = 503 (cola llena); err = otros errores o resultado incorrecto; inc = cortadas al final.
+escenario     total   ok rech  err inc  %err  mediana      p95 proc/s  kernel cola p95  backend  (ms)
+estres          392  392    0    0   0   0.0     5487     8413   2.54   0.180      0.4     3273
+Métricas HTTP por separado (mediana / p95, ms) e igualdad con el resultado validado:
+  estres        POST /api/procesar 3277 / 4077 · descarga del resultado 2108 / 5101 · ventana 155 s · igual al validado 100 %
+Correspondencia solicitud-usuario-resultado y kernel en la BD: 200/200 correctas (solicitudes dentro de las 100 más recientes de cada usuario)
+Archivos: estres_r1_20261204_222148_escenarios.csv y estres_r1_20261204_222148_muestras.csv

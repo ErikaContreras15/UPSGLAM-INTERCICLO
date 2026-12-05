@@ -1,0 +1,288 @@
+{"type":"Metric","data":{"name":"vus","type":"gauge","contains":"default","thresholds":[],"submetrics":null},"metric":"vus"}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:39.989614322-05:00","value":0,"tags":{}}}
+{"type":"Metric","data":{"name":"vus_max","type":"gauge","contains":"default","thresholds":[],"submetrics":null},"metric":"vus_max"}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:39.989614322-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:40.988999388-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:40.988999388-05:00","value":1,"tags":{}}}
+{"type":"Metric","data":{"name":"http_reqs","type":"counter","contains":"default","thresholds":[],"submetrics":null},"metric":"http_reqs"}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":1,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_duration","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"http_req_duration{scenario:calentamiento,paso:descarga}","suffix":"scenario:calentamiento,paso:descarga","tags":{"paso":"descarga","scenario":"calentamiento"}},{"name":"http_req_duration{scenario:calentamiento,paso:procesar}","suffix":"scenario:calentamiento,paso:procesar","tags":{"paso":"procesar","scenario":"calentamiento"}},{"name":"http_req_duration{expected_response:true}","suffix":"expected_response:true","tags":{"expected_response":"true"}}]},"metric":"http_req_duration"}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":2083.616017,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_blocked","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_blocked"}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":0.511371,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_connecting","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_connecting"}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":0.22509,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_tls_handshaking","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_tls_handshaking"}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_sending","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_sending"}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":0.046314,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_waiting","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_waiting"}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":2083.482365,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_receiving","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_receiving"}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":0.087338,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"type":"Metric","data":{"name":"http_req_failed","type":"rate","contains":"default","thresholds":[],"submetrics":null},"metric":"http_req_failed"}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:27:41.074405319-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET /api/salud","paso":"salud","status":"200"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:41.988785733-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:41.988785733-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":1,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":1074.29816,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":167.91838,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":14.855538,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":53.325455,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":0.186165,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":1074.041913,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":0.070082,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:27:42.316777253-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":1,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":407.638264,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":0.000413,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":0.057842,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":407.517629,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":0.062793,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:27:42.724576707-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST supabase/auth/token","paso":"login","status":"200"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:42.989263749-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:42.989263749-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:43.988706869-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:43.988706869-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:44.989027376-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:44.989027376-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:45.988987663-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:45.988987663-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:46.989758299-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:46.989758299-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":1,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":4609.994817,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":0.004272,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":0.083342,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":4609.827749,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":0.083726,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:27:47.334811518-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"POST","name":"POST /api/procesar","paso":"procesar","status":"200"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:47.988689877-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:47.988689877-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:48.988819606-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:48.988819606-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:49.989460558-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:49.989460558-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:50.988788658-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:50.988788658-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:51.98938669-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:51.98938669-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:52.988950562-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:52.988950562-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:53.989003329-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:53.989003329-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:54.989083026-05:00","value":0,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:54.989083026-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":1,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":7865.452516,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":0.000468,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":0.111123,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":1207.714813,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":6657.62658,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:27:55.200613345-05:00","value":0,"tags":{"expected_response":"true","group":"::setup","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","status":"200"}}}
+{"type":"Metric","data":{"name":"data_sent","type":"counter","contains":"data","thresholds":[],"submetrics":null},"metric":"data_sent"}
+{"metric":"data_sent","type":"Point","data":{"time":"2026-12-04T21:27:55.200919681-05:00","value":129375,"tags":{"group":"::setup"}}}
+{"type":"Metric","data":{"name":"data_received","type":"counter","contains":"data","thresholds":[],"submetrics":null},"metric":"data_received"}
+{"metric":"data_received","type":"Point","data":{"time":"2026-12-04T21:27:55.200919681-05:00","value":615013,"tags":{"group":"::setup"}}}
+{"type":"Metric","data":{"name":"procesamientos_intentados","type":"counter","contains":"default","thresholds":[],"submetrics":[{"name":"procesamientos_intentados{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"procesamientos_intentados"}
+{"metric":"procesamientos_intentados","type":"Point","data":{"time":"2026-12-04T21:27:55.201047114-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:55.989447409-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:55.989447409-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:56.989088153-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:56.989088153-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:57.98909052-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:57.98909052-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":1,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":3712.794642,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":0.290054,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":0.249315,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":0.111008,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":3712.616423,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":0.067211,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:27:58.914256527-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:58.988865294-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:58.988865294-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:27:59.989150628-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:27:59.989150628-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:00.989715404-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:00.989715404-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":1,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":2416.484889,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":37.821504,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":16.740778,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":21.005214,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":0.02993,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":1486.678975,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":929.775984,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:28:01.368714361-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"type":"Metric","data":{"name":"checks","type":"rate","contains":"default","thresholds":[],"submetrics":null},"metric":"checks"}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:01.369001029-05:00","value":1,"tags":{"check":"resultado completado","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:01.369001029-05:00","value":1,"tags":{"check":"mismo filtro y dimensiones","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:01.369001029-05:00","value":1,"tags":{"check":"descarga 200","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:01.369001029-05:00","value":1,"tags":{"check":"la descarga es un PNG","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:01.369001029-05:00","value":1,"tags":{"check":"igual al resultado validado","group":"","scenario":"calentamiento"}}}
+{"type":"Metric","data":{"name":"igual_a_resultado_validado","type":"rate","contains":"default","thresholds":[],"submetrics":[{"name":"igual_a_resultado_validado{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"igual_a_resultado_validado"}
+{"metric":"igual_a_resultado_validado","type":"Point","data":{"time":"2026-12-04T21:28:01.369026552-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"type":"Metric","data":{"name":"procesamiento_exitoso","type":"rate","contains":"default","thresholds":[],"submetrics":[{"name":"procesamiento_exitoso{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"procesamiento_exitoso"}
+{"metric":"procesamiento_exitoso","type":"Point","data":{"time":"2026-12-04T21:28:01.369030306-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"type":"Metric","data":{"name":"procesamientos_completados","type":"counter","contains":"default","thresholds":[],"submetrics":[{"name":"procesamientos_completados{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"procesamientos_completados"}
+{"metric":"procesamientos_completados","type":"Point","data":{"time":"2026-12-04T21:28:01.369033699-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"type":"Metric","data":{"name":"flujo_completo_ms","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"flujo_completo_ms{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"flujo_completo_ms"}
+{"metric":"flujo_completo_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369037434-05:00","value":6167,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"procesar_ms","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"procesar_ms{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"procesar_ms"}
+{"metric":"procesar_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369052433-05:00","value":3712.794642,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"descarga_ms","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"descarga_ms{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"descarga_ms"}
+{"metric":"descarga_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369056512-05:00","value":2416.484889,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"gpu_kernel_ms","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"gpu_kernel_ms{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"gpu_kernel_ms"}
+{"metric":"gpu_kernel_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369061806-05:00","value":0.1455,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"gpu_total_ms","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"gpu_total_ms"}
+{"metric":"gpu_total_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369064518-05:00","value":0.9653,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"gpu_espera_cola_ms","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"gpu_espera_cola_ms{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"gpu_espera_cola_ms"}
+{"metric":"gpu_espera_cola_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369067315-05:00","value":0.1228,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"gpu_servidor_ms","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"gpu_servidor_ms"}
+{"metric":"gpu_servidor_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369069836-05:00","value":37.5887,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"type":"Metric","data":{"name":"backend_total_ms","type":"trend","contains":"time","thresholds":[],"submetrics":[{"name":"backend_total_ms{scenario:calentamiento}","suffix":"scenario:calentamiento","tags":{"scenario":"calentamiento"}}]},"metric":"backend_total_ms"}
+{"metric":"backend_total_ms","type":"Point","data":{"time":"2026-12-04T21:28:01.369072324-05:00","value":3707.697969,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"9ee6df96-0588-479f-ab56-f54f31bd663f","usuario":"B"}}}
+{"metric":"data_sent","type":"Point","data":{"time":"2026-12-04T21:28:01.369075024-05:00","value":128053,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"data_received","type":"Point","data":{"time":"2026-12-04T21:28:01.369075024-05:00","value":609847,"tags":{"group":"","scenario":"calentamiento"}}}
+{"type":"Metric","data":{"name":"iteration_duration","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"iteration_duration"}
+{"metric":"iteration_duration","type":"Point","data":{"time":"2026-12-04T21:28:01.369075024-05:00","value":6168.046837,"tags":{"group":"","scenario":"calentamiento"}}}
+{"type":"Metric","data":{"name":"iterations","type":"counter","contains":"default","thresholds":[],"submetrics":null},"metric":"iterations"}
+{"metric":"iterations","type":"Point","data":{"time":"2026-12-04T21:28:01.369075024-05:00","value":1,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"procesamientos_intentados","type":"Point","data":{"time":"2026-12-04T21:28:01.369093424-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:01.988781791-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:01.988781791-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:02.98906261-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:02.98906261-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:03.98902998-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:03.98902998-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:04.988831865-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:04.988831865-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":1,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":4294.916559,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":0.005539,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":0.140901,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":4294.382176,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":0.393482,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:28:05.664238908-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:05.989787463-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:05.989787463-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:06.989064504-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:06.989064504-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":1,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":2132.011324,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":0.000419,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":0.055823,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":641.80212,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":1490.153381,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:28:07.796377827-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:07.796918729-05:00","value":1,"tags":{"check":"resultado completado","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:07.796918729-05:00","value":1,"tags":{"check":"mismo filtro y dimensiones","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:07.796918729-05:00","value":1,"tags":{"check":"descarga 200","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:07.796918729-05:00","value":1,"tags":{"check":"la descarga es un PNG","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:07.796918729-05:00","value":1,"tags":{"check":"igual al resultado validado","group":"","scenario":"calentamiento"}}}
+{"metric":"igual_a_resultado_validado","type":"Point","data":{"time":"2026-12-04T21:28:07.796964921-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"procesamiento_exitoso","type":"Point","data":{"time":"2026-12-04T21:28:07.796974784-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"procesamientos_completados","type":"Point","data":{"time":"2026-12-04T21:28:07.796982239-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"flujo_completo_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.796994035-05:00","value":6427,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"procesar_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.797006378-05:00","value":4294.916559,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"descarga_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.797014033-05:00","value":2132.011324,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"gpu_kernel_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.797025975-05:00","value":0.1493,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"gpu_total_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.797033322-05:00","value":0.9477,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"gpu_espera_cola_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.797040273-05:00","value":0.1076,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"gpu_servidor_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.79704704-05:00","value":35.9027,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"backend_total_ms","type":"Point","data":{"time":"2026-12-04T21:28:07.797054811-05:00","value":4289.378551,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"17686f2e-9631-4366-8495-fe7fb9c258f9","usuario":"B"}}}
+{"metric":"data_sent","type":"Point","data":{"time":"2026-12-04T21:28:07.797059965-05:00","value":125952,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"data_received","type":"Point","data":{"time":"2026-12-04T21:28:07.797059965-05:00","value":604116,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"iteration_duration","type":"Point","data":{"time":"2026-12-04T21:28:07.797059965-05:00","value":6427.973587,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"iterations","type":"Point","data":{"time":"2026-12-04T21:28:07.797059965-05:00","value":1,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"procesamientos_intentados","type":"Point","data":{"time":"2026-12-04T21:28:07.797095432-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:07.989491922-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:07.989491922-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:08.989750104-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:08.989750104-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:09.988750707-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:09.988750707-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:10.989201386-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:10.989201386-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":1,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":3921.689681,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":0.008778,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":0.249993,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":3921.373612,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":0.066076,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:28:11.719607274-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"POST","name":"POST /api/procesar","paso":"procesar","scenario":"calentamiento","status":"200"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:11.988765391-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:11.988765391-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:12.989562959-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:12.989562959-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:13.989497173-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:13.989497173-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:14.988786221-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:14.988786221-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:15.989035821-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:15.989035821-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:16.989576864-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:16.989576864-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:17.988896416-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:17.988896416-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:18.989430525-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:18.989430525-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:19.98948613-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:19.98948613-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:20.989060794-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:20.989060794-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:21.989219445-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:21.989219445-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:22.989680407-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:22.989680407-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:23.988995513-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:23.988995513-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:24.989447355-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:24.989447355-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:25.988726534-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:25.988726534-05:00","value":1,"tags":{}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-12-04T21:28:26.989519434-05:00","value":1,"tags":{}}}
+{"metric":"vus_max","type":"Point","data":{"time":"2026-12-04T21:28:26.989519434-05:00","value":1,"tags":{}}}
+{"metric":"http_reqs","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":1,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":16197.831154,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_blocked","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":0.000361,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_connecting","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_tls_handshaking","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_sending","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":0.056824,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_waiting","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":1315.358861,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_receiving","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":14882.415469,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"time":"2026-12-04T21:28:27.917565271-05:00","value":0,"tags":{"expected_response":"true","group":"","method":"GET","name":"GET resultado (URL firmada de Storage)","paso":"descarga","scenario":"calentamiento","status":"200"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:27.917852369-05:00","value":1,"tags":{"check":"resultado completado","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:27.917852369-05:00","value":1,"tags":{"check":"mismo filtro y dimensiones","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:27.917852369-05:00","value":1,"tags":{"check":"descarga 200","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:27.917852369-05:00","value":1,"tags":{"check":"la descarga es un PNG","group":"","scenario":"calentamiento"}}}
+{"metric":"checks","type":"Point","data":{"time":"2026-12-04T21:28:27.917852369-05:00","value":1,"tags":{"check":"igual al resultado validado","group":"","scenario":"calentamiento"}}}
+{"metric":"igual_a_resultado_validado","type":"Point","data":{"time":"2026-12-04T21:28:27.917879656-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"procesamiento_exitoso","type":"Point","data":{"time":"2026-12-04T21:28:27.917883404-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"procesamientos_completados","type":"Point","data":{"time":"2026-12-04T21:28:27.917888017-05:00","value":1,"tags":{"group":"","scenario":"calentamiento","usuario":"B"}}}
+{"metric":"flujo_completo_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917894549-05:00","value":20120,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"procesar_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917900564-05:00","value":3921.689681,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"descarga_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917904525-05:00","value":16197.831154,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"gpu_kernel_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917911092-05:00","value":0.1512,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"gpu_total_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917914768-05:00","value":1.0709,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"gpu_espera_cola_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917917856-05:00","value":0.2224,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"gpu_servidor_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.91792082-05:00","value":38.1193,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"backend_total_ms","type":"Point","data":{"time":"2026-12-04T21:28:27.917923701-05:00","value":3913.869862,"tags":{"group":"","scenario":"calentamiento","solicitud_id":"df393e5e-7b2c-4fba-a987-28516c2095db","usuario":"B"}}}
+{"metric":"data_sent","type":"Point","data":{"time":"2026-12-04T21:28:27.917927022-05:00","value":126911,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"data_received","type":"Point","data":{"time":"2026-12-04T21:28:27.917927022-05:00","value":604532,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"iteration_duration","type":"Point","data":{"time":"2026-12-04T21:28:27.917927022-05:00","value":20120.846363,"tags":{"group":"","scenario":"calentamiento"}}}
+{"metric":"iterations","type":"Point","data":{"time":"2026-12-04T21:28:27.917927022-05:00","value":1,"tags":{"group":"","scenario":"calentamiento"}}}

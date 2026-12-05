@@ -1,0 +1,4 @@
+hora,escenario,usuario,solicitud_id,flujo_completo_ms,procesar_ms,descarga_ms,backend_total_ms,gpu_servidor_ms,gpu_espera_cola_ms,gpu_total_ms,gpu_kernel_ms
+22:03:36,calentamiento,B,ae138acc-0477-4a71-a7dd-d0f82e504168,10075,4959.845496,5078.361163,4950.552347,39.0605,0.0428,1.0017,0.1522
+22:03:44,calentamiento,B,1bee7536-895d-445d-a1ed-40122f05f949,7334,3849.318591,3484.683926,3841.796125,37.8148,0.1283,1.0312,0.1586
+22:03:51,calentamiento,B,17784685-b6e8-4500-bd4c-b0f81721a554,7024,3687.132677,3337.004717,3679.695507,41.7883,0.1872,3.583,2.7641

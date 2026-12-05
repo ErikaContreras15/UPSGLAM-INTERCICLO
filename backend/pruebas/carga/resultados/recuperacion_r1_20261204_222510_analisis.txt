@@ -1,0 +1,9 @@
+Análisis de recuperacion_r1_20261204_222510.json
+Estadísticas de tiempo: SOLO flujos completos correctos (procesar + descargar). rech = 503 (cola llena); err = otros errores o resultado incorrecto; inc = cortadas al final.
+escenario     total   ok rech  err inc  %err  mediana      p95 proc/s  kernel cola p95  backend  (ms)
+recuperacion     16   16    0    0   0   0.0     5522     8620   0.33   0.165      0.2     3534
+Métricas HTTP por separado (mediana / p95, ms) e igualdad con el resultado validado:
+  recuperacion  POST /api/procesar 3539 / 4010 · descarga del resultado 1846 / 5032 · ventana 48 s · igual al validado 100 %
+Recuperación vs nivel_1 (carga_r2_20261204_221143_escenarios.csv): mediana 5522 vs 7333 ms · p95 8620 vs 10933 ms · %err 0.0 vs 0.0
+Correspondencia solicitud-usuario-resultado y kernel en la BD: 16/16 correctas (solicitudes dentro de las 100 más recientes de cada usuario)
+Archivos: recuperacion_r1_20261204_222510_escenarios.csv y recuperacion_r1_20261204_222510_muestras.csv

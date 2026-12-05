@@ -1,0 +1,8 @@
+Análisis de calentamiento_r1_20261204_212736.json
+Estadísticas de tiempo: SOLO flujos completos correctos (procesar + descargar). rech = 503 (cola llena); err = otros errores o resultado incorrecto; inc = cortadas al final.
+escenario     total   ok rech  err inc  %err  mediana      p95 proc/s  kernel cola p95  backend  (ms)
+calentamiento     3    3    0    0   0   0.0     6427    18751   0.09   0.149      0.2     3914
+Métricas HTTP por separado (mediana / p95, ms) e igualdad con el resultado validado:
+  calentamiento POST /api/procesar 3922 / 4258 · descarga del resultado 2416 / 14820 · ventana 33 s · igual al validado 100 %
+Correspondencia solicitud-usuario-resultado y kernel en la BD: 3/3 correctas (solicitudes dentro de las 100 más recientes de cada usuario)
+Archivos: calentamiento_r1_20261204_212736_escenarios.csv y calentamiento_r1_20261204_212736_muestras.csv

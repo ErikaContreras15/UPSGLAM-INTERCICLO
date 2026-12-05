@@ -1,0 +1,6 @@
+
+== UPSGlam · prueba "estres" · 2026-12-05T03:24:42.462Z ==
+Escenario: 800x600 JPEG · filtro ups · intensidad 0.6
+Resultado validado de referencia: solicitud d04c2a46-b488-431c-8450-cce087e4b6fa
+estres        intentos 392 · ok 392 · rechazos 0 · errores 0 · incompletas 0 · flujo mediana 5487.0 ms p95 8413.1 ms · kernel mediana 0.2 ms · igual al validado 100 %
+(Tabla completa con mediana, p95 y proc/s: la imprime analizar_carga.py)

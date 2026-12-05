@@ -1,0 +1,12 @@
+Análisis de carga_r2_20261204_221143.json
+Estadísticas de tiempo: SOLO flujos completos correctos (procesar + descargar). rech = 503 (cola llena); err = otros errores o resultado incorrecto; inc = cortadas al final.
+escenario     total   ok rech  err inc  %err  mediana      p95 proc/s  kernel cola p95  backend  (ms)
+nivel_1          13   13    0    0   0   0.0     7333    10933   0.26   0.170      0.3     4126
+nivel_2          37   37    0    0   0   0.0     5977    11699   0.68   0.181      0.4     3289
+nivel_3          77   77    0    0   0   0.0     5669     8916   1.52   0.183      0.4     3214
+Métricas HTTP por separado (mediana / p95, ms) e igualdad con el resultado validado:
+  nivel_1       POST /api/procesar 4133 / 5402 · descarga del resultado 2671 / 6229 · ventana 50 s · igual al validado 100 %
+  nivel_2       POST /api/procesar 3295 / 4681 · descarga del resultado 2309 / 8516 · ventana 55 s · igual al validado 100 %
+  nivel_3       POST /api/procesar 3219 / 5226 · descarga del resultado 2259 / 5174 · ventana 51 s · igual al validado 100 %
+Correspondencia solicitud-usuario-resultado y kernel en la BD: 127/127 correctas (solicitudes dentro de las 100 más recientes de cada usuario)
+Archivos: carga_r2_20261204_221143_escenarios.csv y carga_r2_20261204_221143_muestras.csv

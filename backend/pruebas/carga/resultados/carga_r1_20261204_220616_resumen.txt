@@ -1,0 +1,8 @@
+
+== UPSGlam · prueba "carga" · 2026-12-05T03:09:30.988Z ==
+Escenario: 800x600 JPEG · filtro ups · intensidad 0.6
+Resultado validado de referencia: solicitud ea5c473a-e436-4615-9c1c-cdd3d9efe5fb
+nivel_1       intentos 14 · ok 14 · rechazos 0 · errores 0 · incompletas 0 · flujo mediana 6089.0 ms p95 9305.6 ms · kernel mediana 0.2 ms · igual al validado 100 %
+nivel_2       intentos 39 · ok 39 · rechazos 0 · errores 0 · incompletas 0 · flujo mediana 6131.0 ms p95 8416.1 ms · kernel mediana 0.2 ms · igual al validado 100 %
+nivel_3       intentos 76 · ok 76 · rechazos 0 · errores 0 · incompletas 0 · flujo mediana 5796.0 ms p95 10276.3 ms · kernel mediana 0.2 ms · igual al validado 100 %
+(Tabla completa con mediana, p95 y proc/s: la imprime analizar_carga.py)

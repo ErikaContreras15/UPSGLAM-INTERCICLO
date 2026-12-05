@@ -1,0 +1,5 @@
+backend-1  | 2026-12-05T02:31:29.114Z  INFO 1 --- [upsglam-backend] [or-http-epoll-4] e.e.u.u.p.ProcesamientoServicio          : completado 9cbe36e0-3f31-4c72-8401-29dd40591bd5 ups 800x600 kernel 0.164 ms backend 4376 ms
+backend-1  | 2026-12-05T02:31:30.059Z  WARN 1 --- [upsglam-backend] [r-http-epoll-11] r.netty.http.client.HttpClientConnect    : [cdcb973a-3, L:/172.18.0.3:50056 ! R:gpu-service/172.18.0.2:5000] The connection observed an error
+backend-1  | 
+backend-1  | reactor.netty.http.client.PrematureCloseException: Connection prematurely closed BEFORE response
+backend-1  | 

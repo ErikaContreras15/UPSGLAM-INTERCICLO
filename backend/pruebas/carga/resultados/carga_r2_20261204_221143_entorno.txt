@@ -1,0 +1,12 @@
+Fecha: 2026-12-04 22:11:43 -05
+Prueba: carga · repetición 2
+Escenario: carga_800x600.jpg (800x600 JPEG, 122725 bytes) · Efecto UPS · intensidad 0.6
+Generador de carga: k6 en el MISMO equipo que el servidor (backend y GPU en Docker); usuarios A y B
+Equipo: nasly-rogstrixg · Intel(R) Core(TM) Ultra 9 275HX · 24 hilos de CPU
+RAM: 30Gi · SO: Ubuntu 24.04.4 LTS · kernel 7.0.0-44-generic
+GPU: NVIDIA GeForce RTX 5080 Laptop GPU, 595.112.07, 16303 MiB
+Docker: Docker version 29.10.0, build fdd4b8e · k6: k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+Red: interfaz wlp129s0f0 · WiFi: -
+Latencia a Supabase (5 pings HTTPS, s): 0.069560 0.030826 0.045293 0.033704 0.050267 
+Servicio GPU antes: {"backend":"ok","base_datos":{"estado":"ok","filtros":6},"servicio_gpu":{"estado":"listo","error":null,"entorno":"contenedor","cola_esperando":0,"cola_max":4,"procesando":false,"filtros":["media","nitidez","laplaciano","remolino","cartoon","ups"],"limites":{"max_mb":20,"max_lado":6000,"formatos":["BMP","JPEG","PNG","WEBP"]},"gpu":"NVIDIA GeForce RTX 5080 Laptop GPU","memoria_gpu_mb":15842,"hilos_bloque":256,"init_ms":304.2,"compilacion_ms":805.7,"calentamiento_ms":1.1}}
+Servicio GPU después: {"backend":"ok","base_datos":{"estado":"ok","filtros":6},"servicio_gpu":{"estado":"listo","error":null,"entorno":"contenedor","cola_esperando":0,"cola_max":4,"procesando":false,"filtros":["media","nitidez","laplaciano","remolino","cartoon","ups"],"limites":{"max_mb":20,"max_lado":6000,"formatos":["BMP","JPEG","PNG","WEBP"]},"gpu":"NVIDIA GeForce RTX 5080 Laptop GPU","memoria_gpu_mb":15842,"hilos_bloque":256,"init_ms":304.2,"compilacion_ms":805.7,"calentamiento_ms":1.1}}

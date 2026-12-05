@@ -683,7 +683,9 @@ Los resultados (JSON/CSV) y las gráficas están en `backend/pruebas/carga/resul
 ## Autoría
 
  **Universidad Politécnica Salesiana (UPS), sede Cuenca**.
-Computación Paralela · Ing. Gabriel León 
+Computación Paralela 
+
+Ing. Gabriel León 
 
 **Integrantes:** Erika Contreras - Jorge Pizarro
 

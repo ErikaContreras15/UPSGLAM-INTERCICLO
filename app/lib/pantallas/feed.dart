@@ -116,7 +116,7 @@ class _ListaFeedState extends State<ListaFeed> {
       try {
         final nueva = await Api.publicacion(id);
         final i = _items.indexWhere((e) => e['id'] == id);
-        if (i >= 0 && mounted) setState(() => _items[i] = nueva);
+        if (i >= 0 && mounted) setState(() => _items[i] = conMismaImagen(_items[i], nueva));
       } on ApiException catch (e) {
         if (e.estadoHttp == 404 && mounted) setState(() => _items.removeWhere((x) => x['id'] == id));
       } catch (_) {/* se reintentará con el siguiente cambio o al recargar */}
@@ -152,7 +152,7 @@ class _ListaFeedState extends State<ListaFeed> {
 
   void _reemplazar(Map<String, dynamic> pub) {
     final i = _items.indexWhere((e) => e['id'] == pub['id']);
-    if (i >= 0) setState(() => _items[i] = pub);
+    if (i >= 0) setState(() => _items[i] = conMismaImagen(_items[i], pub));
   }
 
   void _quitar(String id) => setState(() => _items.removeWhere((e) => e['id'] == id));
@@ -203,6 +203,16 @@ class _ListaFeedState extends State<ListaFeed> {
 }
 
 /// Una publicación: autor, imagen procesada, filtro, likes, comentarios y descripción.
+/// Al actualizar una publicación (like, reacción, comentario) el backend devuelve una URL firmada
+/// NUEVA de la misma imagen. Si se usara, la foto se volvería a descargar (pantalla negra y
+/// "cargando"). Como la imagen no cambió, se conserva la URL que ya se está mostrando.
+Map<String, dynamic> conMismaImagen(Map<String, dynamic> anterior, Map<String, dynamic> nueva) {
+  if (anterior['solicitud_id'] == nueva['solicitud_id'] && anterior['url_imagen'] != null) {
+    return {...nueva, 'url_imagen': anterior['url_imagen']};
+  }
+  return nueva;
+}
+
 class TarjetaPublicacion extends StatefulWidget {
   final Map<String, dynamic> datos;
   final bool enPerfil;
@@ -411,6 +421,7 @@ class _TarjetaPublicacionState extends State<TarjetaPublicacion> {
                           : Image.network(
                               url,
                               fit: BoxFit.contain,
+                              gaplessPlayback: true,          // si la URL cambia, deja la foto anterior hasta tener la nueva
                               loadingBuilder: (c, child, p) => p == null
                                   ? child
                                   : const Center(child: CircularProgressIndicator(strokeWidth: 2)),
@@ -590,7 +601,7 @@ class _PantallaQuieroProbarState extends State<PantallaQuieroProbar> {
         _items!.removeWhere((e) => e['id'] == pub['id']);     // la quitó de la lista
       } else {
         final i = _items!.indexWhere((e) => e['id'] == pub['id']);
-        if (i >= 0) _items![i] = pub;
+        if (i >= 0) _items![i] = conMismaImagen(_items![i], pub);
       }
     });
   }

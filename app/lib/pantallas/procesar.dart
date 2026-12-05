@@ -85,8 +85,13 @@ class _PantallaProcesarState extends State<PantallaProcesar> with WidgetsBinding
   void didUpdateWidget(PantallaProcesar viejo) {
     super.didUpdateWidget(viejo);
     // Se hace después del cuadro actual: aquí todavía se está construyendo la pantalla
-    if (widget.activa && !viejo.activa && _foto == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _encenderCamara());
+    if (widget.activa && !viejo.activa) {
+      if (_foto != null && _publicada) {
+        // Ya se publicó esa foto: al volver a la pestaña se empieza de nuevo con la cámara
+        WidgetsBinding.instance.addPostFrameCallback((_) => _volverACamara());
+      } else if (_foto == null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _encenderCamara());
+      }
     }
     if (!widget.activa && viejo.activa) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _apagarCamara());
@@ -211,9 +216,15 @@ class _PantallaProcesarState extends State<PantallaProcesar> with WidgetsBinding
     setState(() {
       _foto = null;
       _vista = null;
+      _metricasVista = null;
       _cacheVistas.clear();
+      _miniaturas.clear();          // las bolitas vuelven a mostrar solo el nombre del filtro
+      _pngMini = null;
+      _pngPrevia = null;
       _resultado = null;
       _claveResultado = null;
+      _publicada = false;
+      _cargandoVista = false;
       _error = null;
     });
     _encenderCamara();

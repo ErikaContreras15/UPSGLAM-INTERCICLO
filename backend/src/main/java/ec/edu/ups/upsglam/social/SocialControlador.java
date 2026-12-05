@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -32,6 +33,9 @@ import ec.edu.ups.upsglam.comun.ApiException;
  *   DELETE /api/publicaciones/{id}                     solo el autor
  *   POST   /api/publicaciones/{id}/like                dar like (idempotente)
  *   DELETE /api/publicaciones/{id}/like                quitar like
+ *   PUT    /api/publicaciones/{id}/reaccion  {tipo}   reacción con contexto (una por usuario)
+ *   DELETE /api/publicaciones/{id}/reaccion           quitar la reacción
+ *   GET    /api/mis-reacciones?tipo=quiero_ir         lista "Quiero probar" del usuario
  *   GET    /api/publicaciones/{id}/comentarios
  *   POST   /api/publicaciones/{id}/comentarios  {contenido}
  *   DELETE /api/comentarios/{id}                       autor del comentario o dueño de la publicación
@@ -47,6 +51,7 @@ public class SocialControlador {
     public record NuevaPublicacion(UUID solicitudId, String descripcion) { }
     public record Edicion(String descripcion) { }
     public record NuevoComentario(String contenido) { }
+    public record Reaccion(String tipo) { }
 
     private final SocialServicio servicio;
 
@@ -97,6 +102,27 @@ public class SocialControlador {
     @DeleteMapping("/api/publicaciones/{id}/like")
     public Mono<Map<String, Object>> quitarLike(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         return servicio.like(yo(jwt), id, false);
+    }
+
+    @PutMapping("/api/publicaciones/{id}/reaccion")
+    public Mono<Map<String, Object>> reaccionar(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+                                               @RequestBody Reaccion cuerpo) {
+        if (cuerpo == null || cuerpo.tipo() == null) {
+            throw new ApiException(400, "falta_tipo", "Debe enviar 'tipo'.");
+        }
+        return servicio.reaccionar(yo(jwt), id, cuerpo.tipo());
+    }
+
+    @DeleteMapping("/api/publicaciones/{id}/reaccion")
+    public Mono<Map<String, Object>> quitarReaccion(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        return servicio.reaccionar(yo(jwt), id, null);
+    }
+
+    @GetMapping("/api/mis-reacciones")
+    public Mono<List<Map<String, Object>>> misReacciones(@AuthenticationPrincipal Jwt jwt,
+                                                         @RequestParam(defaultValue = "quiero_ir") String tipo,
+                                                         @RequestParam(defaultValue = "50") int limite) {
+        return servicio.misReacciones(yo(jwt), tipo, Math.max(1, Math.min(limite, 100)));
     }
 
     @GetMapping("/api/publicaciones/{id}/comentarios")

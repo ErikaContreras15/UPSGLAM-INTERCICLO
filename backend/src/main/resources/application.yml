@@ -29,6 +29,14 @@ spring:
     pool:
       initial-size: 2
       max-size: 10
+      # Conexiones muertas (corte de internet, el pooler de Supabase cierra las inactivas):
+      # se validan antes de usarlas y se descartan si no responden, en vez de colgar el backend.
+      validation-query: SELECT 1
+      max-validation-time: 3s
+      max-idle-time: 5m
+      max-life-time: 25m
+      max-acquire-time: 10s
+      max-create-connection-time: 10s
 
   # Validación del JWT que entrega Supabase Auth a la app:
   # firma con las claves públicas del proyecto (JWKS) y audiencia 'authenticated'.

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -24,6 +25,10 @@ public class SocialServicio {
 
     static final int MAX_DESCRIPCION = 500;
     static final int MAX_COMENTARIO = 500;
+    /** Reacciones con contexto permitidas (las mismas del CHECK de la tabla). */
+    static final String DONDE_ES = "donde_es";
+    static final String PREGUNTA_DONDE_ES = "❓ ¿Dónde es?";
+    static final Set<String> REACCIONES = Set.of("quiero_ir", "me_inspira", "donde_es", "buen_vibe");
 
     private final SocialRepositorio repo;
     private final ClienteStorage storage;
@@ -99,6 +104,38 @@ public class SocialServicio {
                 });
     }
 
+    // ---------------------------------------------------------------- reacciones con contexto
+
+    /** tipo == null quita la reacción. Devuelve la publicación con los conteos actualizados. */
+    public Mono<Map<String, Object>> reaccionar(UUID yo, UUID publicacionId, String tipo) {
+        if (tipo != null && !REACCIONES.contains(tipo)) {
+            return Mono.error(new ApiException(400, "reaccion_invalida",
+                    "Reacción no válida. Use una de: " + String.join(", ", REACCIONES) + "."));
+        }
+        return repo.autorPublicacion(publicacionId)
+                .switchIfEmpty(Mono.error(noExistePublicacion(publicacionId)))
+                .flatMap(a -> repo.miReaccion(yo, publicacionId).defaultIfEmpty(""))
+                .flatMap(previa -> {
+                    Mono<Void> cambio = tipo == null ? repo.quitarReaccion(yo, publicacionId)
+                                                     : repo.reaccionar(yo, publicacionId, tipo);
+                    // ❓ ¿Dónde es? abre la conversación: se publica como comentario para que el autor
+                    // responda ahí (llega en tiempo real). Solo la primera vez, no al repetir la misma reacción.
+                    if (DONDE_ES.equals(tipo) && !DONDE_ES.equals(previa)) {
+                        cambio = cambio.then(repo.comentar(yo, publicacionId, PREGUNTA_DONDE_ES).then());
+                    }
+                    return cambio;
+                })
+                .then(publicacion(yo, publicacionId));
+    }
+
+    public Mono<List<Map<String, Object>>> misReacciones(UUID yo, String tipo, int limite) {
+        if (!REACCIONES.contains(tipo)) {
+            return Mono.error(new ApiException(400, "reaccion_invalida",
+                    "Reacción no válida. Use una de: " + String.join(", ", REACCIONES) + "."));
+        }
+        return repo.misReacciones(yo, tipo, limite).collectList().flatMap(this::conUrls);
+    }
+
     // ---------------------------------------------------------------- comentarios
 
     public Mono<List<Map<String, Object>>> comentarios(UUID yo, UUID publicacionId, int limite) {
@@ -137,6 +174,7 @@ public class SocialServicio {
             for (Map<String, Object> f : filas) {
                 Map<String, Object> item = new LinkedHashMap<>(f);
                 item.put("parametros", leerJson((String) f.get("parametros")));
+                item.put("reacciones", leerJson((String) f.get("reacciones")));
                 item.put("url_imagen", urls.get((String) f.get("ruta_resultado")));
                 item.remove("ruta_resultado");
                 salida.add(item);

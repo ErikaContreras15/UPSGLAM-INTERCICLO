@@ -40,6 +40,18 @@ public class ProcesamientoControlador {
     @PostMapping(path = "/api/procesar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Mono<ResponseEntity<Map<String, Object>>> procesar(@AuthenticationPrincipal Jwt jwt,
                                                               ServerWebExchange intercambio) {
+        return leerYEnviar(jwt, intercambio, false);
+    }
+
+    /** Vista previa para la cámara: mismo kernel en la GPU, sin guardar nada (ver ProcesamientoServicio). */
+    @PostMapping(path = "/api/vista-previa", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Mono<ResponseEntity<Map<String, Object>>> vistaPrevia(@AuthenticationPrincipal Jwt jwt,
+                                                                 ServerWebExchange intercambio) {
+        return leerYEnviar(jwt, intercambio, true);
+    }
+
+    private Mono<ResponseEntity<Map<String, Object>>> leerYEnviar(Jwt jwt, ServerWebExchange intercambio,
+                                                                 boolean soloVista) {
         UUID usuarioId = UUID.fromString(jwt.getSubject());
         return intercambio.getMultipartData().flatMap(partes -> {
             if (!(partes.getFirst("imagen") instanceof FilePart archivo)) {
@@ -57,7 +69,9 @@ public class ProcesamientoControlador {
                         DataBufferUtils.release(buffer);
                         return bytes;
                     })
-                    .flatMap(bytes -> servicio.procesar(usuarioId, bytes, archivo.filename(), filtro, k, intensidad));
+                    .flatMap(bytes -> soloVista
+                            ? servicio.vistaPrevia(usuarioId, bytes, archivo.filename(), filtro, k, intensidad)
+                            : servicio.procesar(usuarioId, bytes, archivo.filename(), filtro, k, intensidad));
         });
     }
 

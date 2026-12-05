@@ -27,7 +27,7 @@ public class SaludControlador {
 
     @GetMapping("/api/salud")
     public Mono<Map<String, Object>> salud() {
-        Mono<Object> baseDatos = db.sql("select count(*) from filtros").map(f -> f.get(0, Long.class)).one()
+        Mono<Object> baseDatos = db.sql("select count(*) from filtros where activo").map(f -> f.get(0, Long.class)).one()
                 .<Object>map(n -> Map.of("estado", "ok", "filtros", n))
                 .onErrorResume(e -> Mono.just(Map.of("estado", "error", "error", e.getMessage())));
         return Mono.zip(baseDatos, gpu.salud()).map(t -> {

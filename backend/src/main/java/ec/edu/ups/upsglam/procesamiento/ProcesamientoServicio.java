@@ -1,6 +1,7 @@
 package ec.edu.ups.upsglam.procesamiento;
 
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -92,6 +93,69 @@ public class ProcesamientoServicio {
                                 .thenReturn(conSolicitud(ManejadorErrores.respuesta(502, "error_interno",
                                         "No se pudo completar el procesamiento: " + e.getClass().getSimpleName()),
                                         solicitudId));
+                    });
+        });
+    }
+
+    /** Tamaño máximo de una vista previa: la app envía la foto reducida (miniatura ~320 px, previa ~1080 px). */
+    static final int MAX_BYTES_VISTA_PREVIA = 6 * 1024 * 1024;
+
+    /**
+     * VISTA PREVIA (pantalla de cámara tipo Instagram): la imagen reducida pasa por el MISMO
+     * servicio GPU y el MISMO kernel, pero NO se guarda nada (ni solicitud, ni Storage, ni métricas
+     * en la base). Devuelve el PNG en base64 junto con las métricas CUDA, para que la app muestre
+     * las miniaturas de los 6 filtros. Lo que el usuario decide guardar pasa luego por procesar().
+     */
+    public Mono<ResponseEntity<Map<String, Object>>> vistaPrevia(UUID usuarioId, byte[] imagen, String nombreArchivo,
+                                                                 String filtro, String k, String intensidad) {
+        long t0 = System.nanoTime();
+        if (imagen.length == 0) {
+            return Mono.just(ManejadorErrores.respuesta(400, "falta_imagen", "La imagen está vacía."));
+        }
+        if (imagen.length > MAX_BYTES_VISTA_PREVIA) {
+            return Mono.just(ManejadorErrores.respuesta(413, "archivo_muy_grande",
+                    "La vista previa admite hasta 6 MB; la app debe enviar la foto reducida."));
+        }
+        Formato formato = Formato.detectar(imagen);
+        if (formato == null) {
+            return Mono.just(ManejadorErrores.respuesta(415, "formato_no_permitido",
+                    "Formato no permitido. Use JPEG, PNG, WEBP o BMP."));
+        }
+        if (filtro == null || filtro.isBlank()) {
+            return Mono.just(ManejadorErrores.respuesta(400, "parametro_invalido", "Falta el campo 'filtro'."));
+        }
+        String filtroId = filtro.trim().toLowerCase();
+        UUID idVista = UUID.randomUUID();      // solo para el registro (log) del servicio GPU
+
+        return repo.filtroActivo(filtroId).flatMap(existe -> {
+            if (!existe) {
+                return Mono.just(ManejadorErrores.respuesta(400, "parametro_invalido",
+                        "Filtro desconocido: '" + filtroId + "'."));
+            }
+            return gpu.procesar(imagen, nombreArchivo, formato.tipo, filtroId, k, intensidad, idVista, usuarioId)
+                    .flatMap(res -> {
+                        RespuestaGpu r = res.cuerpo();
+                        if (!(r.completado() && res.estadoHttp() == 200)) {
+                            int http = res.estadoHttp() >= 400 ? res.estadoHttp() : 502;
+                            return Mono.just(ManejadorErrores.respuesta(http, r.error(), r.mensaje()));
+                        }
+                        return gpu.descargar(r.archivos().get("png")).map(png -> {
+                            Map<String, Object> tiempos = new LinkedHashMap<String, Object>();
+                            if (r.tiempos() != null) tiempos.putAll(r.tiempos());
+                            tiempos.put("backend_total", (System.nanoTime() - t0) / 1e6);
+                            Map<String, Object> cuerpo = new LinkedHashMap<>();
+                            cuerpo.put("vista_previa", true);
+                            cuerpo.put("estado", "completado");
+                            cuerpo.put("filtro", r.filtro());
+                            cuerpo.put("parametros", r.parametros());
+                            cuerpo.put("ancho", r.ancho());
+                            cuerpo.put("alto", r.alto());
+                            cuerpo.put("metricas", r.metricas());
+                            cuerpo.put("unidad", "ms");
+                            cuerpo.put("tiempos", tiempos);
+                            cuerpo.put("imagen_png_base64", Base64.getEncoder().encodeToString(png));
+                            return ResponseEntity.ok(cuerpo);
+                        });
                     });
         });
     }

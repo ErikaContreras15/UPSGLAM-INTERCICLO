@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.netty.http.client.HttpClient;
+import reactor.netty.resources.ConnectionProvider;
 
 /**
  * Clientes HTTP NO bloqueantes (WebClient sobre Reactor Netty).
@@ -37,8 +38,22 @@ public class ClientesConfig {
     @Bean
     public WebClient webClientStorage(WebClient.Builder builder, UpsglamProps props) {
         String clave = props.supabaseSecretKey();
+        // Conexiones a Supabase (internet): si el WiFi de la laptop cambia o se corta, una conexión
+        // guardada en el pool puede quedar "muerta" y la subida esperaría para siempre. Por eso:
+        //  * las conexiones ociosas se descartan a los 20 s y ninguna vive más de 5 min;
+        //  * cada respuesta tiene un límite de 60 s (si no llega, falla con error claro, no se cuelga).
+        ConnectionProvider pool = ConnectionProvider.builder("supabase-storage")
+                .maxConnections(50)
+                .maxIdleTime(Duration.ofSeconds(20))
+                .maxLifeTime(Duration.ofMinutes(5))
+                .evictInBackground(Duration.ofSeconds(30))
+                .build();
+        HttpClient http = HttpClient.create(pool)
+                .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 10_000)
+                .responseTimeout(Duration.ofSeconds(60));
         WebClient.Builder b = builder.clone()
                 .baseUrl(props.supabaseUrl() + "/storage/v1")
+                .clientConnector(new ReactorClientHttpConnector(http))
                 .defaultHeader("apikey", clave);
         if (clave != null && clave.startsWith("eyJ")) {
             b = b.defaultHeader("Authorization", "Bearer " + clave);

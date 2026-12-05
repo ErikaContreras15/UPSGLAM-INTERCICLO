@@ -21,6 +21,19 @@ public class SocialRepositorio {
 
     private final DatabaseClient db;
 
+    /** Columnas de una publicación tal como las ve el usuario :yo (feed, detalle y lista "Quiero probar"). */
+    // Los espacios al inicio y al final evitan que se pegue con "select" y "from" al concatenar.
+    private static final String COLUMNAS = " " + """
+            f.id, f.usuario_id, f.username, f.descripcion, f.creado_en, f.editado_en,
+            f.solicitud_id, f.filtro_id, f.filtro_nombre, f.parametros::text as parametros,
+            f.ruta_resultado, f.ancho, f.alto, f.total_likes, f.total_comentarios,
+            exists (select 1 from likes l where l.publicacion_id = f.id and l.usuario_id = :yo) as yo_di_like,
+            (f.usuario_id = :yo) as es_mia,
+            coalesce((select json_object_agg(t.tipo, t.n)::text
+                        from (select r.tipo, count(*) as n from reacciones r
+                               where r.publicacion_id = f.id group by r.tipo) t), '{}') as reacciones,
+            (select r.tipo from reacciones r where r.publicacion_id = f.id and r.usuario_id = :yo) as mi_reaccion""" + " ";
+
     public SocialRepositorio(DatabaseClient db) {
         this.db = db;
     }
@@ -56,11 +69,7 @@ public class SocialRepositorio {
      */
     public Flux<Map<String, Object>> feed(UUID yo, UUID autor, OffsetDateTime antes, int limite) {
         StringBuilder sql = new StringBuilder("""
-                select f.id, f.usuario_id, f.username, f.descripcion, f.creado_en, f.editado_en,
-                       f.solicitud_id, f.filtro_id, f.filtro_nombre, f.parametros::text as parametros,
-                       f.ruta_resultado, f.ancho, f.alto, f.total_likes, f.total_comentarios,
-                       exists (select 1 from likes l where l.publicacion_id = f.id and l.usuario_id = :yo) as yo_di_like,
-                       (f.usuario_id = :yo) as es_mia
+                select """ + COLUMNAS + """
                   from feed f
                  where true""");
         if (autor != null) sql.append(" and f.usuario_id = :autor");
@@ -76,11 +85,7 @@ public class SocialRepositorio {
     /** Una sola publicación (misma forma que un elemento del feed). */
     public Mono<Map<String, Object>> publicacion(UUID yo, UUID id) {
         return db.sql("""
-                select f.id, f.usuario_id, f.username, f.descripcion, f.creado_en, f.editado_en,
-                       f.solicitud_id, f.filtro_id, f.filtro_nombre, f.parametros::text as parametros,
-                       f.ruta_resultado, f.ancho, f.alto, f.total_likes, f.total_comentarios,
-                       exists (select 1 from likes l where l.publicacion_id = f.id and l.usuario_id = :yo) as yo_di_like,
-                       (f.usuario_id = :yo) as es_mia
+                select """ + COLUMNAS + """
                   from feed f
                  where f.id = :id""")
                 .bind("yo", yo).bind("id", id)
@@ -134,6 +139,43 @@ public class SocialRepositorio {
                 .bind("pub", publicacionId)
                 .map(fila -> fila.get("n", Long.class))
                 .one();
+    }
+
+    // ---------------------------------------------------------------- reacciones con contexto
+
+    /** Pone o cambia la reacción del usuario (una por publicación: ON CONFLICT actualiza el tipo). */
+    public Mono<Void> reaccionar(UUID usuarioId, UUID publicacionId, String tipo) {
+        return db.sql("""
+                insert into reacciones (publicacion_id, usuario_id, tipo) values (:pub, :usuario, :tipo)
+                on conflict (publicacion_id, usuario_id) do update set tipo = excluded.tipo, creado_en = now()""")
+                .bind("pub", publicacionId).bind("usuario", usuarioId).bind("tipo", tipo)
+                .then();
+    }
+
+    /** Reacción actual del usuario en la publicación (vacío si no tiene). */
+    public Mono<String> miReaccion(UUID usuarioId, UUID publicacionId) {
+        return db.sql("select tipo from reacciones where publicacion_id = :pub and usuario_id = :usuario")
+                .bind("pub", publicacionId).bind("usuario", usuarioId)
+                .map(fila -> fila.get("tipo", String.class))
+                .one();
+    }
+
+    public Mono<Void> quitarReaccion(UUID usuarioId, UUID publicacionId) {
+        return db.sql("delete from reacciones where publicacion_id = :pub and usuario_id = :usuario")
+                .bind("pub", publicacionId).bind("usuario", usuarioId)
+                .then();
+    }
+
+    /** Publicaciones a las que el usuario reaccionó con 'tipo' (su lista "Quiero probar"). */
+    public Flux<Map<String, Object>> misReacciones(UUID yo, String tipo, int limite) {
+        return db.sql("select " + COLUMNAS + """
+
+                  from feed f
+                  join reacciones mr on mr.publicacion_id = f.id and mr.usuario_id = :yo and mr.tipo = :tipo
+                 order by mr.creado_en desc
+                 limit :limite""")
+                .bind("yo", yo).bind("tipo", tipo).bind("limite", limite)
+                .fetch().all();
     }
 
     // ---------------------------------------------------------------- comentarios

@@ -35,7 +35,7 @@ services:
     image: upsglam-backend:1.0
     env_file: .env
     environment:
-      # Nombre del servicio en Compose, NO localhost (localhost sería el propio contenedor)
+      # Nombre del servicio en Compose
       GPU_URL: http://gpu-service:5000
     ports:
       - "8080:8080"

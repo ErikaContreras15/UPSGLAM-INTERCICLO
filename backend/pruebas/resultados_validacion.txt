@@ -1,0 +1,28 @@
+== Inicio de sesión de A y B ==
+tokens recibidos
+
+== 1. Entradas inválidas ==
+PASÓ  Archivo de texto con extensión .jpg                 esperado 415, obtenido 415 (formato_no_permitido)
+PASÓ  Imagen dañada (cabecera BMP + datos basura)         esperado 400, obtenido 400 (imagen_invalida)
+PASÓ  Imagen de 6001x8 px (máximo 6000)                   esperado 413, obtenido 413 (dimensiones_excedidas)
+PASÓ  Archivo de 21 MB (máximo 20 MB)                     esperado 413, obtenido 413 (archivo_muy_grande)
+PASÓ  Filtro desconocido 'sepia'                           esperado 400, obtenido 400 (parametro_invalido)
+PASÓ  Media con k=5 (permitidos 3, 9, 21)                  esperado 400, obtenido 400 (parametro_invalido)
+PASÓ  Efecto UPS con intensidad 2 (rango 0 a 1)            esperado 400, obtenido 400 (parametro_invalido)
+PASÓ  El servicio GPU sigue disponible después de los errores (estado: listo)
+
+== 2. Aislamiento: A y B procesan imágenes distintas AL MISMO TIEMPO ==
+       foto de A: 1600x1200 · imagen de B: 640x480 · 3 solicitudes de cada uno en paralelo
+PASÓ  A: cartoon 1600x1200 (esperado 1600x1200) · en su historial=True · en el del otro=False · espera en cola 0.1193 ms
+PASÓ  A: cartoon 1600x1200 (esperado 1600x1200) · en su historial=True · en el del otro=False · espera en cola 0.1409 ms
+PASÓ  A: cartoon 1600x1200 (esperado 1600x1200) · en su historial=True · en el del otro=False · espera en cola 0.122 ms
+PASÓ  B: remolino 640x480 (esperado 640x480) · en su historial=True · en el del otro=False · espera en cola 0.1079 ms
+PASÓ  B: remolino 640x480 (esperado 640x480) · en su historial=True · en el del otro=False · espera en cola 0.8813 ms
+PASÓ  B: remolino 640x480 (esperado 640x480) · en su historial=True · en el del otro=False · espera en cola 0.1084 ms
+
+== 3. Recuperación: una solicitud fallida y después una válida ==
+PASÓ  Solicitud que falla (6001x8): HTTP 413
+PASÓ  Solicitud válida inmediatamente después: HTTP 200
+PASÓ  Historial: fallida = rechazado / dimensiones_excedidas (kernel None) · válida = completado (kernel 0.1756 ms)
+
+RESUMEN: 17 pasaron, 0 fallaron

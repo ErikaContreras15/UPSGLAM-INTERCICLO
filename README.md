@@ -512,6 +512,61 @@ Al instalar la APK, configura la URL de la API en ⚙️ Ajustes.
 ```bash
 docker compose logs -f backend
 docker compose logs -f gpu-service     # cada solicitud: filtro, bloque, grid, hilos y kernel en ms
+
+# Últimas solicitudes procesadas con éxito
+docker compose logs gpu-service | grep " 200 " | tail -5
+
+# Contrastar las métricas del historial con el log (por ejemplo, Laplaciano a 1080x1920)
+docker compose logs gpu-service | grep "laplaciano" | grep "1080x1920" | tail -3
+```
+
+En el log, la resolución indica qué se procesó: **320×568** son las miniaturas de los filtros, **600×1066** la vista previa y **1080×1920** la publicación final.
+
+### 13.5 App en la compu (Linux)
+
+Sirve para probar el **tiempo real** con dos usuarios a la vez (celular + compu). La cámara no funciona en Linux, pero el feed, los likes, los comentarios y las reacciones sí.
+
+```bash
+# una sola vez
+sudo apt install clang cmake ninja-build g++ pkg-config libgtk-3-dev
+cd app
+flutter create --platforms=linux .     # crea la carpeta linux/ sin tocar lib/
+
+# cada vez
+flutter run -d linux
+```
+
+### 13.6 Comandos útiles
+
+**Docker y servidor**
+
+```bash
+nvidia-smi                                         # la GPU y el driver
+hostname -I                                        # IP de la laptop para ⚙️ Ajustes
+docker compose ps
+docker compose restart backend
+docker compose up --build -d --force-recreate      # reconstruir tras cambiar código
+docker compose down
+```
+
+**Celular (adb)**
+
+```bash
+sudo adb kill-server && sudo adb start-server      # si el celular sale "no permissions"
+adb devices                                        # el celular debe salir como "device"
+flutter build apk --release
+cp build/app/outputs/flutter-apk/app-release.apk ../entrega/UPSGlam.apk
+adb install -r ../entrega/UPSGlam.apk              # instalar o actualizar la APK
+adb shell pm list packages | grep -i upsglam       # nombre del paquete
+adb shell monkey -p <paquete> 1                    # abrir la app desde la compu
+```
+
+**Calidad del código de la app**
+
+```bash
+cd app
+flutter analyze
+flutter clean && flutter pub get                   # si la compilación queda en mal estado
 ```
 
 ---
@@ -593,6 +648,7 @@ Los resultados (JSON/CSV) y las gráficas están en `backend/pruebas/carga/resul
 | Publicar se queda cargando mucho tiempo | Conexión muerta con Supabase después de un cambio de red | Ya hay timeouts y reintentos; si persiste: `docker compose restart backend` |
 | Error 502 ocasional del backend al servicio GPU | Conexión keep-alive reutilizada después de que gunicorn la cerró | Corregido: el backend descarta las conexiones ociosas a los 20 s y gunicorn las mantiene 65 s |
 | Error al compilar la app por permisos de `logo_ups.png` | El archivo quedó de solo lectura | `chmod u+w app/assets/logo_ups.png` y `flutter clean` |
+| `No Linux desktop project configured` | Falta el soporte de escritorio | Ver 13.5: instalar las herramientas y `flutter create --platforms=linux .` |
 | Al descomprimir se crean carpetas duplicadas | Se descomprimió desde el explorador de archivos | Usar `unzip -o` desde la **raíz** del proyecto |
 
 ---
@@ -626,10 +682,10 @@ Los resultados (JSON/CSV) y las gráficas están en `backend/pruebas/carga/resul
 
 ## Autoría
 
-Proyecto académico: **Universidad Politécnica Salesiana (UPS), sede Cuenca**.
-Computación Paralela · Ing. Gabriel León · Proyecto interciclo, diciembre de 2026.
+ **Universidad Politécnica Salesiana (UPS), sede Cuenca**.
+Computación Paralela · Ing. Gabriel León 
 
-**Integrantes:** _completar con los nombres del equipo_
+**Integrantes:** Erika Contreras - Jorge Pizarro
 
 ---
 

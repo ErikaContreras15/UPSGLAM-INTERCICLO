@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../widgets/marca.dart';
+
 /// Registro e inicio de sesión con Supabase Auth (correo y contraseña).
 /// Al registrarse se envía el 'username'; el trigger de la base de datos crea el perfil.
 class PantallaLogin extends StatefulWidget {
@@ -62,57 +64,77 @@ class _PantallaLoginState extends State<PantallaLogin> {
 
   @override
   Widget build(BuildContext context) {
-    final colores = Theme.of(context).colorScheme;
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Image.asset('assets/logo_ups.png', height: 70),
-                const SizedBox(height: 16),
-                Text('UPSGlam',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        color: colores.primary, fontWeight: FontWeight.bold)),
-                const Text('Filtros procesados en GPU', textAlign: TextAlign.center),
-                const SizedBox(height: 28),
-                if (_registro) ...[
-                  TextField(
-                    controller: _usuario,
-                    decoration: const InputDecoration(
-                        labelText: 'Nombre de usuario', prefixIcon: Icon(Icons.alternate_email)),
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Center(child: LogoUpsGlam(tamano: 52)),
+                      const SizedBox(height: 4),
+                      const Text('Filtros procesados en GPU',
+                          textAlign: TextAlign.center, style: TextStyle(color: Tema.textoSuave)),
+                      const SizedBox(height: 36),
+                      if (_registro) ...[
+                        TextField(
+                          controller: _usuario,
+                          decoration: const InputDecoration(hintText: 'Nombre de usuario'),
+                        ),
+                        const SizedBox(height: 10),
+                      ],
+                      TextField(
+                        controller: _correo,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: const InputDecoration(hintText: 'Correo electrónico'),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _clave,
+                        obscureText: true,
+                        decoration: const InputDecoration(hintText: 'Contraseña'),
+                        onSubmitted: (_) => _enviar(),
+                      ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        height: 46,
+                        child: FilledButton(
+                          onPressed: _cargando ? null : _enviar,
+                          child: _cargando
+                              ? const SizedBox(
+                                  height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                              : Text(_registro ? 'Registrarte' : 'Iniciar sesión'),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                ],
-                TextField(
-                  controller: _correo,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(labelText: 'Correo', prefixIcon: Icon(Icons.email)),
                 ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _clave,
-                  obscureText: true,
-                  decoration: const InputDecoration(labelText: 'Contraseña', prefixIcon: Icon(Icons.lock)),
-                  onSubmitted: (_) => _enviar(),
-                ),
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _cargando ? null : _enviar,
-                  child: _cargando
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Text(_registro ? 'Crear cuenta' : 'Iniciar sesión'),
-                ),
-                TextButton(
-                  onPressed: _cargando ? null : () => setState(() => _registro = !_registro),
-                  child: Text(_registro ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate'),
-                ),
-              ],
+              ),
             ),
-          ),
+            // Pie: cambiar entre registro e inicio de sesión, y el logo de la UPS
+            const Divider(height: 1),
+            TextButton(
+              onPressed: _cargando ? null : () => setState(() => _registro = !_registro),
+              child: Text.rich(TextSpan(children: [
+                TextSpan(
+                    text: _registro ? '¿Ya tienes cuenta? ' : '¿No tienes cuenta? ',
+                    style: const TextStyle(color: Tema.textoSuave)),
+                TextSpan(
+                    text: _registro ? 'Inicia sesión' : 'Regístrate',
+                    style: const TextStyle(color: Tema.amarillo, fontWeight: FontWeight.w700)),
+              ])),
+            ),
+            Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+              child: Image.asset('assets/logo_ups.png', height: 30),
+            ),
+          ],
         ),
       ),
     );

@@ -53,6 +53,12 @@ class Filtro {
 /// Aviso para que el historial se recargue después de un procesamiento.
 final cambiosHistorial = ValueNotifier<int>(0);
 
+/// Aviso para que el feed se recargue después de publicar, editar o borrar.
+final cambiosFeed = ValueNotifier<int>(0);
+
+/// Id del usuario con sesión (el mismo 'sub' que el backend lee del token).
+String? get miUsuarioId => Supabase.instance.client.auth.currentUser?.id;
+
 /// Cliente REST del backend WebFlux. Cada solicitud protegida lleva el token de Supabase:
 ///   Authorization: Bearer <access_token>
 class Api {
@@ -162,6 +168,135 @@ class Api {
             .timeout(const Duration(seconds: 30));
         return (_decodificar(r) as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
       });
+
+  /// VISTA PREVIA: la imagen reducida pasa por el MISMO kernel en la GPU pero no se guarda.
+  /// Devuelve el mapa del backend con 'imagen' (bytes PNG ya decodificados) y 'metricas'.
+  static Future<Map<String, dynamic>> vistaPrevia(Uint8List png, Filtro filtro,
+          {int? k, double? intensidad}) =>
+      _red(() async {
+        final req = http.MultipartRequest('POST', Uri.parse('$_base/api/vista-previa'));
+        req.headers.addAll(_cabeceras());
+        req.fields['filtro'] = filtro.id;
+        if (filtro.usaK && k != null) req.fields['k'] = '$k';
+        if (filtro.usaIntensidad && intensidad != null) {
+          req.fields['intensidad'] = intensidad.toStringAsFixed(2);
+        }
+        req.files.add(http.MultipartFile.fromBytes('imagen', png, filename: 'previa.png'));
+        final enviado = await req.send().timeout(const Duration(seconds: 60));
+        final r = await http.Response.fromStream(enviado);
+        final m = Map<String, dynamic>.from(_decodificar(r) as Map);
+        m['imagen'] = base64Decode(m.remove('imagen_png_base64') as String);
+        return m;
+      });
+
+  // ---------- Parte social: feed, publicaciones, likes y comentarios ----------
+
+  static Map<String, String> _cabecerasJson() => {..._cabeceras(), 'Content-Type': 'application/json'};
+
+  static List<Map<String, dynamic>> _lista(dynamic d) =>
+      (d as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+
+  /// Feed general (autor == null) o perfil de un usuario. 'antes' pagina por fecha.
+  static Future<List<Map<String, dynamic>>> feed({String? autor, String? antes, int limite = 20}) =>
+      _red(() async {
+        final q = {
+          'limite': '$limite',
+          if (autor != null) 'usuario': autor,
+          if (antes != null) 'antes': antes,
+        };
+        final uri = Uri.parse('$_base/api/feed').replace(queryParameters: q);
+        final r = await http.get(uri, headers: _cabeceras()).timeout(const Duration(seconds: 30));
+        return _lista(_decodificar(r));
+      });
+
+  static Future<Map<String, dynamic>> publicacion(String id) => _red(() async {
+        final r = await http
+            .get(Uri.parse('$_base/api/publicaciones/$id'), headers: _cabeceras())
+            .timeout(const Duration(seconds: 20));
+        return Map<String, dynamic>.from(_decodificar(r) as Map);
+      });
+
+  static Future<Map<String, dynamic>> publicar(String solicitudId, String descripcion) => _red(() async {
+        final r = await http
+            .post(Uri.parse('$_base/api/publicaciones'),
+                headers: _cabecerasJson(),
+                body: jsonEncode({'solicitud_id': solicitudId, 'descripcion': descripcion}))
+            .timeout(const Duration(seconds: 20));
+        return Map<String, dynamic>.from(_decodificar(r) as Map);
+      });
+
+  static Future<Map<String, dynamic>> editarPublicacion(String id, String descripcion) => _red(() async {
+        final r = await http
+            .patch(Uri.parse('$_base/api/publicaciones/$id'),
+                headers: _cabecerasJson(), body: jsonEncode({'descripcion': descripcion}))
+            .timeout(const Duration(seconds: 20));
+        return Map<String, dynamic>.from(_decodificar(r) as Map);
+      });
+
+  static Future<void> borrarPublicacion(String id) => _red(() async {
+        final r = await http
+            .delete(Uri.parse('$_base/api/publicaciones/$id'), headers: _cabeceras())
+            .timeout(const Duration(seconds: 20));
+        _decodificar(r);
+      });
+
+  /// Da (dar = true) o quita el like. Devuelve {yo_di_like, total_likes}.
+  static Future<Map<String, dynamic>> like(String publicacionId, bool dar) => _red(() async {
+        final uri = Uri.parse('$_base/api/publicaciones/$publicacionId/like');
+        final r = await (dar ? http.post(uri, headers: _cabeceras()) : http.delete(uri, headers: _cabeceras()))
+            .timeout(const Duration(seconds: 20));
+        return Map<String, dynamic>.from(_decodificar(r) as Map);
+      });
+
+  /// Pone, cambia (tipo) o quita (tipo == null) la reacción con contexto. Devuelve la publicación.
+  static Future<Map<String, dynamic>> reaccionar(String publicacionId, String? tipo) => _red(() async {
+        final uri = Uri.parse('$_base/api/publicaciones/$publicacionId/reaccion');
+        final r = await (tipo == null
+                ? http.delete(uri, headers: _cabeceras())
+                : http.put(uri, headers: _cabecerasJson(), body: jsonEncode({'tipo': tipo})))
+            .timeout(const Duration(seconds: 20));
+        return Map<String, dynamic>.from(_decodificar(r) as Map);
+      });
+
+  /// Publicaciones a las que reaccioné con 'tipo' (lista "Quiero probar").
+  static Future<List<Map<String, dynamic>>> misReacciones({String tipo = 'quiero_ir'}) => _red(() async {
+        final r = await http
+            .get(Uri.parse('$_base/api/mis-reacciones?tipo=$tipo'), headers: _cabeceras())
+            .timeout(const Duration(seconds: 30));
+        return _lista(_decodificar(r));
+      });
+
+  static Future<List<Map<String, dynamic>>> comentarios(String publicacionId) => _red(() async {
+        final r = await http
+            .get(Uri.parse('$_base/api/publicaciones/$publicacionId/comentarios'), headers: _cabeceras())
+            .timeout(const Duration(seconds: 20));
+        return _lista(_decodificar(r));
+      });
+
+  static Future<Map<String, dynamic>> comentar(String publicacionId, String contenido) => _red(() async {
+        final r = await http
+            .post(Uri.parse('$_base/api/publicaciones/$publicacionId/comentarios'),
+                headers: _cabecerasJson(), body: jsonEncode({'contenido': contenido}))
+            .timeout(const Duration(seconds: 20));
+        return Map<String, dynamic>.from(_decodificar(r) as Map);
+      });
+
+  static Future<void> borrarComentario(String comentarioId) => _red(() async {
+        final r = await http
+            .delete(Uri.parse('$_base/api/comentarios/$comentarioId'), headers: _cabeceras())
+            .timeout(const Duration(seconds: 20));
+        _decodificar(r);
+      });
+
+  /// Descarga los bytes de una imagen (URL firmada de Storage) para guardarla en la galería.
+  static Future<Uint8List> descargar(String url) => _red(() async {
+        final r = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 60));
+        if (r.statusCode != 200) {
+          throw ApiException(r.statusCode, 'descarga_fallida',
+              'No se pudo descargar la imagen (HTTP ${r.statusCode}). Si pasó más de una hora, recargue.');
+        }
+        return r.bodyBytes;
+      });
 }
 
 // ---------- Formato de valores para mostrar ----------
@@ -180,7 +315,22 @@ String fmtMiles(dynamic v) {
 
 String fmtParametros(dynamic p) {
   if (p is! Map) return '';
-  if (p['k'] != null) return '${p['k']}×${p['k']}';
+  if (p['k'] != null) {
+    final k = (p['k'] as num).toInt();
+    return '$k×$k';
+  }
   if (p['intensidad'] != null) return 'intensidad ${p['intensidad']}';
   return '';
+}
+
+/// Fecha relativa corta: "hace 5 min", "hace 2 h", "3/12/2026".
+String fmtFecha(dynamic iso) {
+  final f = DateTime.tryParse('${iso ?? ''}')?.toLocal();
+  if (f == null) return '';
+  final d = DateTime.now().difference(f);
+  if (d.inMinutes < 1) return 'ahora';
+  if (d.inMinutes < 60) return 'hace ${d.inMinutes} min';
+  if (d.inHours < 24) return 'hace ${d.inHours} h';
+  if (d.inDays < 7) return 'hace ${d.inDays} d';
+  return '${f.day}/${f.month}/${f.year}';
 }
